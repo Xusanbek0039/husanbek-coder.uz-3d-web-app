@@ -112,3 +112,41 @@ export const pageJsonLd = ({
   },
   breadcrumbJsonLd(locale, crumbs),
 ];
+
+/**
+ * Sertifikat uchun schema.org EducationalOccupationalCredential:
+ * nomi, beruvchi tashkilot, berilgan sana (dateCreated), ID va tekshirish havolasi.
+ */
+export const certificateJsonLd = (
+  c: {
+    slug: string;
+    title: string;
+    description: string;
+    kind: string;
+    date: string;
+    credentialId: string;
+    verifyUrl?: string;
+    image: string;
+    skills: string[];
+    issuer: { name: string; url: string };
+  },
+  locale: string
+) => {
+  const url = absoluteUrl(locale, `/certificates/${c.slug}`);
+  return {
+    "@type": "EducationalOccupationalCredential",
+    "@id": `${url}#credential`,
+    name: c.title,
+    description: c.description,
+    credentialCategory: { "@type": "DefinedTerm", name: c.kind, termCode: "certificate" },
+    dateCreated: c.date,
+    identifier: c.credentialId,
+    url,
+    ...(c.verifyUrl ? { sameAs: c.verifyUrl } : {}),
+    image: `${config.site}${c.image}`,
+    inLanguage: locale,
+    keywords: c.skills.join(", "),
+    competencyRequired: c.skills,
+    recognizedBy: { "@type": "Organization", name: c.issuer.name, url: c.issuer.url },
+  };
+};
