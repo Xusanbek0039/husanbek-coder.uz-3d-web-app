@@ -628,7 +628,6 @@ Cloudflare Tunnel ──► Ubuntu Server (o'quv markazi serveri)
     description: "Uzum Market'dagi o'zbekcha mahsulot sharhlarini negative, neutral va positive sinflarga ajratuvchi NLP loyiha. ~352 ming sharhdan iborat dataset, TF-IDF baseline va XLM-RoBERTa modeli, FastAPI + React demo.",
     category: "NLP, sentiment tahlil",
     title: "Uz-Sentiment — o'zbekcha sharhlar tahlili",
-    // Muqova: demo skrinshotlari tayyor bo'lganda faqat shu yo'lni almashtiring
     src: "/assets/projects-screenshots/uz-sentiment/uz-sentiment-cover.webp",
     screenshots: [],
     github: "https://github.com/Xusanbek0039/uz-sentiment",
@@ -653,7 +652,13 @@ Cloudflare Tunnel ──► Ubuntu Server (o'quv markazi serveri)
             Loyiha hozir ishlab chiqilmoqda.
           </TypographyP>
           <ProjectsLinks repo={this.github} />
-          <SlideShow images={[this.src]} />
+          <SlideShow
+            images={[
+              this.src,
+              "/assets/projects-screenshots/uz-sentiment/uz-sentiment-per-class-f1.webp",
+              "/assets/projects-screenshots/uz-sentiment/uz-sentiment-confusion-matrix.webp",
+            ]}
+          />
           <TypographyH3 className="my-4 mt-8">📊 Dataset</TypographyH3>
           <p className="font-mono mb-2">
             ~352 ming o&apos;zbekcha mahsulot sharhidan iborat dataset, har bir
