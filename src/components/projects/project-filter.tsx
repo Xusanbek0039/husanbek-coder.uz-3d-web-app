@@ -44,7 +44,11 @@ const ProjectFilter = ({
 };
 
 export const countByKind = (items: { kinds: ProjectKind[] }[]) => {
-  const counts = { all: items.length, web: 0, lms: 0, bot: 0, ai: 0 } as Record<ProjectFilterValue, number>;
+  // Turkumlar PROJECT_KINDS dan olinadi — yangi turkum qo'shilganda hisob avtomatik moslashadi
+  const counts = Object.fromEntries([
+    ["all", items.length],
+    ...PROJECT_KINDS.map((k) => [k, 0]),
+  ]) as Record<ProjectFilterValue, number>;
   items.forEach((i) => i.kinds.forEach((k) => (counts[k] += 1)));
   return counts;
 };
