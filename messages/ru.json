@@ -102,14 +102,16 @@
       "web": "Веб-платформа",
       "lms": "LMS",
       "bot": "Telegram-бот",
-      "ai": "AI"
+      "ai": "AI",
+      "devops": "Сервер / DevOps"
     },
     "client": "Клиентский проект",
     "inProgress": "В разработке",
     "year": "Год",
     "role": "Роль",
     "tech": "Технологии",
-    "screenshotAlt": "Скриншот проекта {title}"
+    "screenshotAlt": "Скриншот проекта {title}",
+    "featured": "Избранный проект"
   },
   "contactSection": {
     "card": "Контакты",
@@ -327,7 +329,10 @@
       "positions": "должностей",
       "projects": "проектов",
       "rank": "committers.top, Узбекистан"
-    }
+    },
+    "role": "Роль",
+    "contribution": "Мой вклад",
+    "capabilities": "Возможности платформы (по документации проекта)"
   },
   "notFoundPage": {
     "title": "Страница не найдена",

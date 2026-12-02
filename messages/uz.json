@@ -102,14 +102,16 @@
       "web": "Web platforma",
       "lms": "LMS",
       "bot": "Telegram bot",
-      "ai": "AI"
+      "ai": "AI",
+      "devops": "Server / DevOps"
     },
     "client": "Mijoz loyihasi",
     "inProgress": "Jarayonda",
     "year": "Yil",
     "role": "Rol",
     "tech": "Texnologiyalar",
-    "screenshotAlt": "{title} loyihasi skrinshoti"
+    "screenshotAlt": "{title} loyihasi skrinshoti",
+    "featured": "Tanlangan loyiha"
   },
   "contactSection": {
     "card": "Bog'lanish",
@@ -327,7 +329,10 @@
       "positions": "lavozim",
       "projects": "loyiha",
       "rank": "committers.top, O'zbekiston"
-    }
+    },
+    "role": "Rol",
+    "contribution": "Mening hissam",
+    "capabilities": "Loyiha imkoniyatlari (hujjatlariga ko'ra)"
   },
   "notFoundPage": {
     "title": "Sahifa topilmadi",

@@ -102,14 +102,16 @@
       "web": "Web platform",
       "lms": "LMS",
       "bot": "Telegram bot",
-      "ai": "AI"
+      "ai": "AI",
+      "devops": "Server / DevOps"
     },
     "client": "Client project",
     "inProgress": "In progress",
     "year": "Year",
     "role": "Role",
     "tech": "Technologies",
-    "screenshotAlt": "Screenshot of {title}"
+    "screenshotAlt": "Screenshot of {title}",
+    "featured": "Featured"
   },
   "contactSection": {
     "card": "Contact",
@@ -327,7 +329,10 @@
       "positions": "positions",
       "projects": "projects",
       "rank": "committers.top, Uzbekistan"
-    }
+    },
+    "role": "Role",
+    "contribution": "My contribution",
+    "capabilities": "Platform capabilities (per project documentation)"
   },
   "notFoundPage": {
     "title": "Page not found",

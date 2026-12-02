@@ -2,36 +2,21 @@ import React from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FileDown } from "lucide-react";
-import projects from "@/data/projects";
-import { localizeProject } from "@/data/projects-i18n";
-import { config } from "@/data/config";
 import JsonLd from "@/components/seo/json-ld";
 import { pageJsonLd, pageMetadata } from "@/lib/seo";
-import { getGithubProfile, GITHUB_USER } from "@/lib/github";
-import { getCommittersRank } from "@/lib/committers";
 import { displayHost } from "@/components/profile/project-links";
 import PrintButton from "./print-button";
-import { competencies, skills, spokenLanguages } from "@/data/skills";
-import { experience as experienceData, sortedExperience } from "@/data/experience";
-import { educationTimeline, experienceTimeline } from "@/data/timeline";
-import { CV_PDF_PATH, experienceYears } from "@/data/profile";
-import { pick } from "@/data/types";
-import { hasCvPdf } from "@/lib/cv";
+import { CV_PDF_FILENAME, cvPdfPath } from "@/data/profile";
+import { getResumeData } from "@/lib/resume-data";
 
 export const revalidate = 3600;
 
 type Props = { params: { locale: string } };
 
-// public/cv/ dagi PDF hali qo'yilmagan bo'lsa, eski Google Drive havolasi ishlatiladi
-const CV_DRIVE_URL =
-  "https://drive.google.com/file/d/1CeOgFcAtSVFQ-uLgslayaFbH1eCEwDEM/view?usp=sharing";
-
 export async function generateMetadata({ params: { locale } }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "resume" });
   return pageMetadata(locale, "/resume", t("metaTitle"), t("metaDescription"));
 }
-
-const KEY_PROJECT_IDS = ["marosimgo", "itc-academy", "itc-lms", "itc-academy-bot", "goodever"];
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="mt-7 break-inside-avoid-page">
@@ -45,41 +30,9 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 async function Page({ params: { locale } }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("resume");
-  const tl = await getTranslations("cvSkills.langs");
-  const tk = await getTranslations("cvSkills");
-  const tp = await getTranslations("experienceSection");
-  const cvAvailable = hasCvPdf();
-  const [gh, rank] = await Promise.all([getGithubProfile(), getCommittersRank()]);
-
-  const labels = {
-    present: tp("present"),
-    kinds: {
-      teaching: tp("kinds.teaching"),
-      management: tp("kinds.management"),
-      development: tp("kinds.development"),
-    },
-  };
-  const experience = experienceTimeline(locale, labels);
-  const currentRoles = sortedExperience().filter((e) => e.end === null);
-  const facts = [
-    { value: `${experienceYears()}+`, label: t("facts.years") },
-    { value: String(experienceData.length), label: t("facts.positions") },
-    { value: String(projects.length), label: t("facts.projects") },
-    { value: `#${rank.rank}`, label: t("facts.rank") },
-  ];
-  const education = educationTimeline(locale, tp("present"));
-  const keyProjects = KEY_PROJECT_IDS.map((id) => projects.find((p) => p.id === id))
-    .filter((p): p is (typeof projects)[number] => Boolean(p))
-    .map((p) => localizeProject(p, locale));
-
-  const contacts = [
-    { label: config.email, href: `mailto:${config.email}` },
-    { label: "+998 97 521 66 86", href: "tel:+998975216686" },
-    { label: "t.me/husanbek_coder", href: config.social.telegram },
-    { label: `github.com/${GITHUB_USER}`, href: `https://github.com/${GITHUB_USER}` },
-    { label: "linkedin.com/in/husan-suyunov-b6887933b", href: config.social.linkedin },
-    { label: "husanbek-coder.uz", href: config.site },
-  ];
+  // Sahifa va PDF bitta manbadan: src/lib/resume-data.ts
+  const cv = await getResumeData(locale);
+  const { labels } = cv;
 
   const tn = await getTranslations("nav");
   return (
@@ -100,14 +53,13 @@ async function Page({ params: { locale } }: Props) {
       <div className="no-print mb-5 flex flex-wrap items-center justify-end gap-3">
         <PrintButton label={t("print")} />
         <a
-          href={cvAvailable ? CV_PDF_PATH : CV_DRIVE_URL}
-          target={cvAvailable ? undefined : "_blank"}
-          rel="noopener noreferrer"
-          download={cvAvailable ? "Husan-Suyunov-CV.pdf" : undefined}
+          href={cvPdfPath(locale)}
+          download={CV_PDF_FILENAME}
+          type="application/pdf"
           className="flex items-center gap-2 h-10 px-4 rounded-md border-[.5px] border-zinc-500 text-zinc-200 text-sm hover:border-zinc-300 transition-colors"
         >
           <FileDown className="w-4 h-4" aria-hidden="true" />
-          {cvAvailable ? t("download") : t("pdf")}
+          {t("download")}
         </a>
       </div>
 
@@ -117,19 +69,19 @@ async function Page({ params: { locale } }: Props) {
       >
         <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 border-b-2 border-zinc-900 pb-5">
           <div>
-            <h1 className="text-4xl font-bold text-zinc-900">Husan Suyunov</h1>
-            <p className="mt-1 text-xl text-emerald-800 font-semibold">{t("title")}</p>
+            <h1 className="text-4xl font-bold text-zinc-900">{cv.name}</h1>
+            <p className="mt-1 text-xl text-emerald-800 font-semibold">{cv.title}</p>
             <ul className="mt-2 space-y-0.5 text-sm text-zinc-700">
-              {currentRoles.map((r) => (
+              {cv.currentRoles.map((r) => (
                 <li key={r.id}>
-                  <span className="font-semibold">{pick(r.role, locale)}</span> — {pick(r.organization, locale)}
+                  <span className="font-semibold">{r.role}</span> — {r.organization}
                 </li>
               ))}
             </ul>
-            <p className="mt-1 text-sm text-zinc-600">{t("location")}</p>
+            <p className="mt-1 text-sm text-zinc-600">{cv.location}</p>
           </div>
           <ul className="text-sm text-zinc-600 md:text-right">
-            {contacts.map((c) => (
+            {cv.contacts.map((c) => (
               <li key={c.href}>
                 <a href={c.href} className="inline-block py-1 hover:text-emerald-800">
                   {c.label}
@@ -140,7 +92,7 @@ async function Page({ params: { locale } }: Props) {
         </header>
 
         <dl className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3">
-          {facts.map((f) => (
+          {cv.facts.map((f) => (
             <div key={f.label} className="rounded-md bg-zinc-100 p-3 text-center">
               <dt className="sr-only">{f.label}</dt>
               <dd className="text-2xl font-bold text-zinc-900">{f.value}</dd>
@@ -149,24 +101,24 @@ async function Page({ params: { locale } }: Props) {
           ))}
         </dl>
 
-        <Section title={t("summaryTitle")}>
-          <p className="text-sm leading-relaxed">{t("summary", { years: experienceYears() })}</p>
+        <Section title={labels.summary}>
+          <p className="text-sm leading-relaxed">{cv.summary}</p>
         </Section>
 
-        <Section title={t("competenciesTitle")}>
+        <Section title={labels.competencies}>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-            {competencies.map((c) => (
+            {cv.competencies.map((c) => (
               <li key={c.id} className="rounded-md border border-zinc-200 p-3 break-inside-avoid">
-                <h3 className="font-semibold text-zinc-900">{pick(c.title, locale)}</h3>
-                <p className="mt-1 text-zinc-600">{pick(c.description, locale)}</p>
+                <h3 className="font-semibold text-zinc-900">{c.title}</h3>
+                <p className="mt-1 text-zinc-600">{c.description}</p>
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section title={t("experienceTitle")}>
+        <Section title={labels.experience}>
           <ol className="relative border-l-2 border-zinc-200 ml-1 space-y-5">
-            {experience.map((e) => (
+            {cv.experience.map((e) => (
               <li key={e.period + e.title} className="ml-5 break-inside-avoid">
                 <span
                   aria-hidden="true"
@@ -179,7 +131,7 @@ async function Page({ params: { locale } }: Props) {
                   <span className="flex items-center gap-2 text-xs font-mono text-zinc-600">
                     {e.current && (
                       <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-sans text-emerald-800">
-                        {tp("current")}
+                        {labels.current}
                       </span>
                     )}
                     {e.period}
@@ -201,12 +153,17 @@ async function Page({ params: { locale } }: Props) {
           </ol>
         </Section>
 
-        <Section title={t("projectsTitle")}>
-          <ul className="space-y-3">
-            {keyProjects.map((p) => (
+        <Section title={labels.projects}>
+          <ul className="space-y-4">
+            {cv.projects.map((p) => (
               <li key={p.id} className="text-sm break-inside-avoid">
-                <div className="flex flex-wrap items-baseline gap-x-3">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                   <h3 className="font-semibold text-zinc-900">{p.title}</h3>
+                  {p.inProgress && (
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900">
+                      {labels.inProgress}
+                    </span>
+                  )}
                   {p.live && (
                     <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-emerald-800 underline">
                       {displayHost(p.live)}
@@ -218,30 +175,59 @@ async function Page({ params: { locale } }: Props) {
                     </a>
                   )}
                 </div>
-                <p className="text-xs text-zinc-600">{p.category}</p>
+                <p className="text-xs text-zinc-600">
+                  {p.category}
+                  {p.role && (
+                    <>
+                      {" · "}
+                      <span className="text-zinc-700">
+                        {labels.role}: {p.role}
+                      </span>
+                    </>
+                  )}
+                </p>
                 <p className="mt-0.5 text-zinc-600">{p.description}</p>
+                {p.outcome && <p className="mt-0.5 font-medium text-emerald-800">{p.outcome}</p>}
+                {p.contributions.length > 0 && (
+                  <div className="mt-1.5">
+                    <h4 className="text-xs font-semibold text-zinc-900">{labels.contribution}</h4>
+                    <ul className="list-disc pl-4 text-zinc-700">
+                      {p.contributions.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {p.capabilities.length > 0 && (
+                  <div className="mt-1.5">
+                    <h4 className="text-xs font-semibold text-zinc-900">{labels.capabilities}</h4>
+                    <ul className="list-disc pl-4 text-zinc-600">
+                      {p.capabilities.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section title={t("skillsTitle")}>
+        <Section title={labels.skills}>
           <dl className="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-x-4 gap-y-1.5 text-sm">
-            {(["core", "familiar"] as const).map((level) => (
+            {cv.skills.map(({ level, label, items }) => (
               <React.Fragment key={level}>
-                <dt className="font-semibold text-zinc-900">{tk(`levels.${level}`)}</dt>
-                <dd className={level === "familiar" ? "text-zinc-600" : ""}>
-                  {skills.filter((sk) => sk.level === level).map((sk) => sk.name).join(" · ")}
-                </dd>
+                <dt className="font-semibold text-zinc-900">{label}</dt>
+                <dd className={level === "familiar" ? "text-zinc-600" : ""}>{items.join(" · ")}</dd>
               </React.Fragment>
             ))}
           </dl>
         </Section>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
-          <Section title={t("educationTitle")}>
+          <Section title={labels.education}>
             <ul className="space-y-3 text-sm">
-              {education.map((e) => (
+              {cv.education.map((e) => (
                 <li key={e.period + e.title}>
                   <h3 className="font-semibold text-zinc-900">{e.place}</h3>
                   <p className="text-zinc-600">{e.title}</p>
@@ -251,25 +237,30 @@ async function Page({ params: { locale } }: Props) {
             </ul>
           </Section>
           <div>
-            <Section title={t("languagesTitle")}>
+            <Section title={labels.languages}>
               <ul className="text-sm space-y-1">
-                {spokenLanguages.map((l) => (
+                {cv.languages.map((l) => (
                   <li key={l.id} className="flex justify-between gap-4">
-                    <span>{pick(l.name, locale)}</span>
+                    <span>{l.name}</span>
                     {" "}
-                    <span className="text-zinc-600">{l.level ?? `(${tl("native")})`}</span>
+                    <span className="text-zinc-600">{l.level}</span>
                   </li>
                 ))}
               </ul>
             </Section>
-            <Section title={t("achievementsTitle")}>
+            <Section title={labels.achievements}>
               <ul className="text-sm space-y-1.5 list-disc pl-4">
-                <li>
-                  <a href={rank.url} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-800">
-                    {t("rank", { rank: rank.rank, total: rank.total, contribs: rank.contribs })}
-                  </a>
-                </li>
-                {gh && <li>{t("repos", { count: gh.public_repos })}</li>}
+                {cv.achievements.map((a) => (
+                  <li key={a.text}>
+                    {a.href ? (
+                      <a href={a.href} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-800">
+                        {a.text}
+                      </a>
+                    ) : (
+                      a.text
+                    )}
+                  </li>
+                ))}
               </ul>
             </Section>
           </div>

@@ -14,5 +14,11 @@ export const experienceYears = (now = new Date()): number => {
  */
 export const studentsCount: number | null = null;
 
-/** CV fayli: public/cv/Husan-Suyunov-CV.pdf (bo'lmasa, yuklab olish tugmasi chiqmaydi) */
-export const CV_PDF_PATH = "/cv/Husan-Suyunov-CV.pdf";
+/** Yuklab olinadigan CV fayl nomi */
+export const CV_PDF_FILENAME = "Husanbek_Suyunov_CV.pdf";
+
+/**
+ * CV PDF manzili. Fayl build paytida sayt ma'lumotlaridan yaratiladi:
+ * src/app/cv/[locale]/Husanbek_Suyunov_CV.pdf/route.ts
+ */
+export const cvPdfPath = (locale: string) => `/cv/${locale}/${CV_PDF_FILENAME}`;

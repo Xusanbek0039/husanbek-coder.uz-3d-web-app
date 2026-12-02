@@ -14,9 +14,9 @@ import ScrollDownIcon from "../scroll-down-icon";
 import { SiGithub, SiGitlab, SiInstagram, SiTelegram, SiYoutube } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
 import { config } from "@/data/config";
-import { CV_PDF_PATH } from "@/data/profile";
+import { CV_PDF_FILENAME, cvPdfPath } from "@/data/profile";
 import { Link as LocaleLink } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 const AVATAR = "https://avatars.githubusercontent.com/u/109731657?v=4";
 
@@ -25,8 +25,6 @@ export type HeroProps = {
   rankUrl: string;
   /** Tajriba yillari, loyihalar soni, o'quvchilar soni — src/data dan hisoblanadi */
   metrics: { years: number; projects: number; students: number | null };
-  /** public/cv/ da PDF bormi */
-  cvAvailable: boolean;
 };
 
 const SOCIALS = [
@@ -38,8 +36,9 @@ const SOCIALS = [
   { href: config.social.youtube, label: "YouTube", icon: SiYoutube },
 ];
 
-const HeroSection = ({ rank, rankUrl, metrics, cvAvailable }: HeroProps) => {
+const HeroSection = ({ rank, rankUrl, metrics }: HeroProps) => {
   const t = useTranslations("hero");
+  const locale = useLocale();
   const { isLoading } = usePreloader();
 
   const metricItems = [
@@ -190,14 +189,12 @@ const HeroSection = ({ rank, rankUrl, metrics, cvAvailable }: HeroProps) => {
                   {t("cv")}
                 </LocaleLink>
               </Button>
-              {cvAvailable && (
-                <Button asChild variant="outline" className="flex items-center gap-2">
-                  <a href={CV_PDF_PATH} download="Husan-Suyunov-CV.pdf">
-                    <Download size={18} aria-hidden="true" />
-                    {t("cvDownload")}
-                  </a>
-                </Button>
-              )}
+              <Button asChild variant="outline" className="flex items-center gap-2">
+                <a href={cvPdfPath(locale)} download={CV_PDF_FILENAME} type="application/pdf">
+                  <Download size={18} aria-hidden="true" />
+                  {t("cvDownload")}
+                </a>
+              </Button>
             </div>
           </div>
         </div>

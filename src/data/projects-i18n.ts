@@ -7,6 +7,20 @@ type Meta = { title: string; category: string; description: string };
  * O'zbekcha matnlar src/data/projects.tsx da. Batafsil `content` hozircha faqat o'zbekcha.
  */
 const PROJECT_I18N: Record<string, { ru: Meta; en: Meta }> = {
+  "itc-host": {
+    ru: {
+      title: "ITC Host — платформа управления сервером и деплоя",
+      category: "Управление сервером и деплой",
+      description:
+        "Инфраструктурный проект, созданный вместе со студентами нашего учебного центра. Позволяет деплоить и управлять Telegram-ботами, сайтами и бэкенд-приложениями на собственном сервере центра.",
+    },
+    en: {
+      title: "ITC Host — Server Management & Deployment Platform",
+      category: "Server management & deployment",
+      description:
+        "A collaborative server infrastructure project developed with students at our educational center. It enables deployment and management of Telegram bots, websites, and backend applications on the center's own server.",
+    },
+  },
   "uz-sentiment": {
     ru: {
       title: "Uz-Sentiment — анализ узбекских отзывов",

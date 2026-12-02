@@ -12,7 +12,7 @@ import HeroSection from "@/components/sections/hero";
 import StatsSection, { type HomeStats } from "@/components/sections/stats";
 import ExperienceSection from "@/components/sections/experience";
 
-function HomePage({ stats, cvAvailable }: { stats: HomeStats; cvAvailable: boolean }) {
+function HomePage({ stats }: { stats: HomeStats }) {
   return (
     <>
       <SmoothScroll>
@@ -24,7 +24,6 @@ function HomePage({ stats, cvAvailable }: { stats: HomeStats; cvAvailable: boole
             rank={stats.committers.rank}
             rankUrl={stats.committers.url}
             metrics={{ years: stats.years, projects: stats.projects, students: stats.students }}
-            cvAvailable={cvAvailable}
           />
           <StatsSection stats={stats} />
           <ExperienceSection />

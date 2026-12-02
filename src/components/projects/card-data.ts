@@ -12,6 +12,7 @@ export type ProjectCardData = {
   kinds: ProjectKind[];
   isClient: boolean;
   inProgress: boolean;
+  featured: boolean;
   year?: string;
   role?: string;
   outcome?: string;
@@ -31,6 +32,7 @@ export const toCardData = (project: Project, locale: string, maxTech = 5): Proje
     kinds: p.kinds,
     isClient: Boolean(p.isClient),
     inProgress: p.status === "inProgress",
+    featured: Boolean(p.featured),
     year: p.year,
     role: p.role ? pick(p.role, locale) : undefined,
     outcome: p.outcome ? pick(p.outcome, locale) : undefined,
