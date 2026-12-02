@@ -2,7 +2,7 @@ import AceTernityLogo from "@/components/logos/aceternity";
 import SlideShow from "@/components/slide-show";
 import { Button } from "@/components/ui/button";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
-import { ArrowUpRight, Languages } from "lucide-react";
+import { ArrowUpRight, Gauge, Languages } from "lucide-react";
 import Link from "next/link";
 import { ReactNode } from "react";
 import type { Localized } from "./types";
@@ -45,6 +45,10 @@ import {
   SiGithubactions,
   SiScikitlearn,
   SiFastapi,
+  SiUbuntu,
+  SiRedis,
+  SiCloudflare,
+  SiGithub,
 } from "react-icons/si";
 import { TbBrandFramerMotion } from "react-icons/tb";
 const BASE_PATH = "/assets/projects-screenshots";
@@ -391,6 +395,36 @@ const PROJECT_SKILLS = {
     fg: "white",
     icon: <SiFastapi />,
   },
+  ubuntu: {
+    title: "Ubuntu Server",
+    bg: "black",
+    fg: "white",
+    icon: <SiUbuntu />,
+  },
+  cockpit: {
+    title: "Cockpit",
+    bg: "black",
+    fg: "white",
+    icon: <Gauge />,
+  },
+  redis: {
+    title: "Redis",
+    bg: "black",
+    fg: "white",
+    icon: <SiRedis />,
+  },
+  cloudflare: {
+    title: "Cloudflare Tunnel",
+    bg: "black",
+    fg: "white",
+    icon: <SiCloudflare />,
+  },
+  github: {
+    title: "GitHub",
+    bg: "black",
+    fg: "white",
+    icon: <SiGithub />,
+  },
   huggingface: {
     title: "HuggingFace",
     bg: "black",
@@ -402,9 +436,9 @@ const PROJECT_SKILLS = {
     ),
   },
 };
-/** Filtr turkumlari: Web platforma / LMS / Telegram bot / AI */
-export type ProjectKind = "web" | "lms" | "bot" | "ai";
-export const PROJECT_KINDS: ProjectKind[] = ["web", "lms", "bot", "ai"];
+/** Filtr turkumlari: Web platforma / LMS / Telegram bot / AI / Server va DevOps */
+export type ProjectKind = "web" | "lms" | "bot" | "ai" | "devops";
+export const PROJECT_KINDS: ProjectKind[] = ["web", "lms", "bot", "ai", "devops"];
 
 export type Project = {
   id: string;
@@ -432,6 +466,15 @@ export type Project = {
   contentLocales?: Locale[];
   /** Loyiha holati. Berilmagan bo'lsa — tugallangan loyiha, belgi ko'rsatilmaydi. */
   status?: "inProgress";
+  /** Tanlangan (asosiy) loyiha — kartada "Tanlangan" belgisi chiqadi */
+  featured?: boolean;
+  /**
+   * Rezyume (sayt + PDF) uchun: egasining o'z hissasi. Jamoaviy loyihalarda shaxsiy hissani
+   * loyihaning umumiy imkoniyatlaridan ajratib ko'rsatish uchun.
+   */
+  contributions?: Localized[];
+  /** Rezyume uchun: loyihaning umumiy imkoniyatlari (hujjatlarida ko'rsatilgan) */
+  capabilities?: Localized[];
   github?: string;
   live?: string;
 };
@@ -439,6 +482,145 @@ export type Project = {
 export const projectLocales = (project: Project): Locale[] => project.contentLocales ?? ["uz"];
 
 const projects: Project[] = [
+  { // ITC Host — server boshqaruvi va deploy platformasi (o'quvchilar bilan jamoaviy loyiha)
+    id: "itc-host",
+    kinds: ["devops", "web"],
+    featured: true,
+    // Repozitoriy README: "ishlab chiqilmoqda (v0.1)"
+    status: "inProgress",
+    year: "2026",
+    role: {
+      uz: "Loyiha dasturchisi / texnik ishtirokchi",
+      ru: "Разработчик проекта / технический участник",
+      en: "Project Developer / Technical Contributor",
+    },
+    outcome: {
+      uz: "O'quv markazi o'quvchilari bilan jamoaviy loyiha — markazning o'z serverida ishlaydi",
+      ru: "Командный проект со студентами учебного центра — работает на собственном сервере центра",
+      en: "Built together with students of our educational center — runs on the center's own server",
+    },
+    description:
+      "O'quv markazimiz o'quvchilari bilan birgalikda qurilgan server infratuzilmasi loyihasi. Markazning o'z serverida Telegram botlar, saytlar va backend ilovalarni deploy qilish va boshqarish imkonini beradi.",
+    category: "Server boshqaruvi va deploy",
+    title: "ITC Host — server boshqaruvi va deploy platformasi",
+    src: `${BASE_PATH}/itc-host/itc-host-cover.webp`,
+    screenshots: [],
+    live: "https://itc-host.uz/",
+    github: "https://github.com/mirkomilcoder/itc-host",
+    // Faqat README'da tasdiqlangan texnologiyalar
+    skills: {
+      frontend: [PROJECT_SKILLS.react, PROJECT_SKILLS.ts, PROJECT_SKILLS.vite],
+      backend: [
+        PROJECT_SKILLS.ubuntu,
+        PROJECT_SKILLS.docker,
+        PROJECT_SKILLS.python,
+        PROJECT_SKILLS.cockpit,
+        PROJECT_SKILLS.postgres,
+        PROJECT_SKILLS.redis,
+        PROJECT_SKILLS.cloudflare,
+        PROJECT_SKILLS.github,
+      ],
+    },
+    contributions: [
+      {
+        uz: "O'quv markazining o'z server muhitini qurish va sozlashda ishtirok etdim.",
+        ru: "Участвовал в построении и настройке собственной серверной среды учебного центра.",
+        en: "Participated in building and configuring the center's own server environment.",
+      },
+      {
+        uz: "O'quvchilar bilan birgalikda amaliy infratuzilma loyihasi ustida ishladim.",
+        ru: "Работал вместе со студентами над практическим инфраструктурным проектом.",
+        en: "Worked collaboratively with students on a practical infrastructure project.",
+      },
+      {
+        uz: "Telegram botlar va web ilovalar uchun deploy jarayonlarini yo'lga qo'yishda qatnashdim.",
+        ru: "Участвовал в настройке процессов деплоя Telegram-ботов и веб-приложений.",
+        en: "Enabled deployment workflows for Telegram bots and web applications.",
+      },
+      {
+        uz: "Docker asosida ilovalarni deploy qilish va server boshqaruvi bilan ishladim.",
+        ru: "Работал с деплоем приложений на основе Docker и управлением сервером.",
+        en: "Worked with Docker-based application deployment and server management.",
+      },
+    ],
+    capabilities: [
+      {
+        uz: "Django, FastAPI, Flask, Node.js, Telegram botlar, statik saytlar va Dockerfile asosidagi ilovalarni GitHub'dan deploy qilish",
+        ru: "Деплой из GitHub: Django, FastAPI, Flask, Node.js, Telegram-боты, статические сайты и приложения с Dockerfile",
+        en: "GitHub-based deployment of Django, FastAPI, Flask, Node.js, Telegram bots, static sites and custom Dockerfile apps",
+      },
+      {
+        uz: "Guardian monitoring agenti: servislar holatini tekshirish, Telegram xabarnomalari va avtomatik tiklash",
+        ru: "Агент мониторинга Guardian: проверка состояния сервисов, уведомления в Telegram и автовосстановление",
+        en: "Guardian monitoring agent: service health checks, Telegram notifications and automatic recovery",
+      },
+      {
+        uz: "Cloudflare Tunnel orqali domen ulash, PostgreSQL va Redis, Cockpit asosidagi boshqaruv paneli",
+        ru: "Подключение доменов через Cloudflare Tunnel, PostgreSQL и Redis, панель управления на базе Cockpit",
+        en: "Domain integration via Cloudflare Tunnel, PostgreSQL and Redis, Cockpit-based management panel",
+      },
+    ],
+    get content() {
+      return (
+        <div>
+          <TypographyP className="font-mono ">
+            ITC Host — o&apos;quvchilar va dasturchilarga o&apos;z ilovalarini bitta web
+            interfeys orqali deploy qilish va boshqarishga yordam beradigan server
+            platformasi. Loyiha o&apos;quv markazimiz o&apos;quvchilari bilan birgalikda
+            ishlab chiqilgan va markazning o&apos;z jismoniy serverida ishga
+            tushirilgan.
+          </TypographyP>
+          <TypographyP className="font-mono ">
+            Loyiha holati: repozitoriy hujjatlariga ko&apos;ra hozir faol ishlab
+            chiqilmoqda (v0.1).
+          </TypographyP>
+          <ProjectsLinks live={this.live} repo={this.github} />
+          <SlideShow images={[this.src]} />
+          <TypographyH3 className="my-4 mt-8">🤝 Jamoaviy loyiha va mening hissam</TypographyH3>
+          <p className="font-mono mb-2">
+            Platforma o&apos;quvchilar bilan jamoa bo&apos;lib qurilgan. Men markazning o&apos;z
+            server muhitini qurish va sozlashda, Telegram botlar va web ilovalar
+            uchun deploy jarayonlarini yo&apos;lga qo&apos;yishda hamda Docker asosidagi
+            deploy va server boshqaruvi ishlarida qatnashdim.
+          </p>
+          <TypographyH3 className="my-4 mt-8">🚀 Nimalarni deploy qilish mumkin</TypographyH3>
+          <p className="font-mono mb-2">
+            🤖 Telegram botlar (jumladan Python botlar) · 🐍 Django, FastAPI va
+            Flask ilovalar · 🟩 Node.js ilovalar · 🌐 Statik saytlar · 🐳
+            Dockerfile asosidagi maxsus ilovalar. Ilovalar GitHub repozitoriydan
+            deploy qilinadi, webhook orqali yangilanadi va har biri alohida Docker
+            konteynerda ishlaydi.
+          </p>
+          <TypographyH3 className="my-4 mt-8">🛡️ Monitoring va xavfsizlik</TypographyH3>
+          <p className="font-mono mb-2">
+            Python&apos;da yozilgan Guardian agenti servislar holatini muntazam
+            tekshiradi, muammolar haqida Telegram orqali xabar beradi va ayrim
+            nosozliklarni avtomatik tiklaydi. Server Ubuntu Server asosida:
+            firewall, fail2ban va faqat kalit orqali SSH.
+          </p>
+          <TypographyH3 className="my-4 mt-8">🏗️ Arxitektura</TypographyH3>
+          <Architecture
+            diagram={`Foydalanuvchi / o'quvchi
+        │  HTTPS (domen)
+        ▼
+Cloudflare Tunnel ──► Ubuntu Server (o'quv markazi serveri)
+                       ├─ Cockpit + ITC Host panel (React + TypeScript)
+                       ├─ Agent / API (Python, Unix socket)
+                       ├─ Guardian — monitoring, Telegram xabarnomalar
+                       ├─ Docker — har bir ilova alohida konteynerda
+                       └─ PostgreSQL · Redis
+        ▲
+        │  webhook
+   GitHub repozitoriy`}
+          />
+          <p className="font-mono mb-2">
+            Eslatma: yuqoridagi imkoniyatlar loyiha hujjatlarida (README)
+            tavsiflangan; loyiha hali ishlab chiqilmoqda.
+          </p>
+        </div>
+      );
+    },
+  },
   { // Uz-Sentiment — o'zbekcha sharhlar tahlili (NLP)
     id: "uz-sentiment",
     kinds: ["ai"],
@@ -501,7 +683,12 @@ const projects: Project[] = [
     src: "/assets/projects-screenshots/marosimgo/marosimgo-cover.webp",
     screenshots: ["1.png", "2.png", "3.png", "4.png", "5.png"],
     live: "https://marosimgo.uz/",
-    github: "https://github.com/Xusanbek0039/Marosim-Go",
+    github: "https://github.com/Xusanbek0039/Marosim-Go-For-AI-Tallents",
+    outcome: {
+      uz: "AI Talents Jizzax 2026 tanlovida taqdim etilgan startap loyiha",
+      ru: "Стартап, представленный на AI Talents Jizzax 2026",
+      en: "Startup project presented at AI Talents Jizzax 2026",
+    },
     skills: {
       frontend: [
         PROJECT_SKILLS.next,
@@ -610,6 +797,12 @@ SQLite → PostgreSQL (DATABASE_URL) · Redis kesh (ixtiyoriy)`}
     src: "/assets/projects-screenshots/itc-academy/itc-academy-cover.webp",
     screenshots: ["1.png", "2.png", "3.png", "4.png", "5.png"],
     live: "https://itc-academy.uz/",
+    github: "https://github.com/Xusanbek0039/learning-managment-sistem-django",
+    outcome: {
+      uz: "400+ foydalanuvchi",
+      ru: "400+ пользователей",
+      en: "400+ users",
+    },
     skills: {
       frontend: [
         PROJECT_SKILLS.html,
@@ -634,7 +827,7 @@ SQLite → PostgreSQL (DATABASE_URL) · Redis kesh (ixtiyoriy)`}
             platforma: video darslar, testlar, uy vazifalari, AI yordamchi,
             o&apos;yinlar, coin tizimi va sertifikatlar — hammasi bitta joyda.
           </TypographyP>
-          <ProjectsLinks live={this.live} />
+          <ProjectsLinks live={this.live} repo={this.github} />
           <SlideShow
             images={[
               `${BASE_PATH}/itc-academy/itc-academy-cover.webp`,
