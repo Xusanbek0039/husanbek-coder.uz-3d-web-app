@@ -4,6 +4,14 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    // CV PDF generatori (src/lib/cv-pdf.tsx) faqat serverda, bundle qilinmaydi
+    serverComponentsExternalPackages: ["@react-pdf/renderer"],
+    // PDF shriftlari serverless funksiyaga ham kirishi uchun (ISR qayta yaratishda kerak)
+    outputFileTracingIncludes: {
+      "/cv/[locale]/Husanbek_Suyunov_CV.pdf": ["./src/assets/fonts/**"],
+    },
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "itc-academy.uz", pathname: "/media/**" },
