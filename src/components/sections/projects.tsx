@@ -33,7 +33,7 @@ const ProjectsSection = () => {
   const visible = projects.filter((p) => matchesFilter(p.kinds, filter));
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="max-w-7xl mx-auto px-4 md:min-h-[130vh]">
+    <section id="projects" aria-labelledby="projects-title" className="relative z-[2] max-w-7xl mx-auto px-4 md:min-h-[130vh]">
       <SectionHeading id="projects-title" className="pt-16">
         {t("title")}
       </SectionHeading>

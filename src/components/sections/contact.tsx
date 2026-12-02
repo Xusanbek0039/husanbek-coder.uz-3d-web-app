@@ -25,7 +25,7 @@ const SOCIALS = [
 const ContactSection = () => {
   const t = useTranslations("contactSection");
   return (
-    <section id="contact" aria-labelledby="contact-title" className="min-h-screen max-w-7xl mx-auto px-4">
+    <section id="contact" aria-labelledby="contact-title" className="relative z-[2] min-h-screen max-w-7xl mx-auto px-4">
       <SectionHeading id="contact-title" className="pt-16">
         {t("title")}
       </SectionHeading>

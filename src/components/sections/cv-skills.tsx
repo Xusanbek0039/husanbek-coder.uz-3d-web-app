@@ -28,7 +28,7 @@ const CvSkillsSection = () => {
   const t = useTranslations("cvSkills");
   const locale = useLocale();
   return (
-    <section id="skills-cv" aria-labelledby="skills-cv-title" className="max-w-6xl mx-auto px-4 md:px-8 py-24">
+    <section id="skills-cv" aria-labelledby="skills-cv-title" className="relative z-[2] max-w-6xl mx-auto px-4 md:px-8 py-24">
       <SectionHeading id="skills-cv-title">{t("title")}</SectionHeading>
       <p className="mx-auto mt-4 mb-12 max-w-2xl text-center text-sm md:text-base text-neutral-700 dark:text-neutral-300">
         {t("subtitle")}
