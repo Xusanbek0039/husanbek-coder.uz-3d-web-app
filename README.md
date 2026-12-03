@@ -45,7 +45,7 @@ class HusanSuyunov:
 
 | 💼 Tajriba | 📦 Repozitoriylar | 🚀 Loyihalar | 🏅 Sertifikatlar | 🏆 O'quvchilar natijalari | 📈 committers.top |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **5+ yil** | **140+** | **[11](https://husanbek-coder.uz/projects)** | **[9](https://husanbek-coder.uz/certificates)** | **[22](https://husanbek-coder.uz/students)** | **[#34 / 256](https://committers.top/uzbekistan.html#Xusanbek0039)** |
+| **5+ yil** | **140+** | **[11](https://husanbek-coder.uz/projects)** | **[9](https://husanbek-coder.uz/certificates)** | **[24](https://husanbek-coder.uz/students)** | **[#34 / 256](https://committers.top/uzbekistan.html#Xusanbek0039)** |
 
 <sub>committers.top — O'zbekistondagi eng faol GitHub foydalanuvchilari reytingi (2026-noyabr holati)</sub>
 
@@ -180,6 +180,7 @@ class HusanSuyunov:
 
 - 🥇 **Doniyorbek Normurodov** — “Ideaton” startaplar tanlovi (Zomin tumani, 30.04.2026), yakka tartibda **1-o'rin** · [manba](https://gov.uz/oz/zomin/news/view/160109)
 - 🥉 **Mirkomil Noraliyev** — o'sha tanlovda **3-o'rin**; IT Creative Academy hosting serverining administratori
+- 💼 **Doniyorbek Normurodov** va **Behnur Orishev** — IT Center Zomin tuman filialiga ishga joylashdi: maktab o'quvchilariga kompyuter savodxonligidan dars beradi
 - 🥈 **MarosimGo jamoasi** (Burxon Meliyev, Mirsaid Ibrohimov va boshqalar) — AI Talents Jizzax 2026 hakatonida **2-o'rin**
 - 📜 **Doniyorbek Normurodov** — National AI Hackathon: Jizzakh (29.06–02.07.2026) ishtirokchisi
 - 🎓 **12 ta bitiruvchi** — “Kompyuter savodxonligi” kursi (Zomin tumani “Mustaqillik” MFY, 2026-sentabr), Raqamli ta'limni rivojlantirish markazi sertifikatlari
