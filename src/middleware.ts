@@ -13,6 +13,14 @@ export default function middleware(request: NextRequest) {
     url.pathname = pathname.replace(/\/+$/, "");
     return NextResponse.redirect(url, 308);
   }
+  // Xato yozilgan manzillar: /sertificates, /sertifikatlar -> /certificates (til prefiksi saqlanadi).
+  // next.config redirect'i Netlify'da middleware'dan keyin ishlaydi, shuning uchun shu yerda.
+  const typo = pathname.match(/^(\/(?:ru|en))?\/(?:sertificates|sertifikatlar|certificate)(\/.*)?$/i);
+  if (typo) {
+    const url = request.nextUrl.clone();
+    url.pathname = `${typo[1] ?? ""}/certificates${typo[2] ?? ""}`;
+    return NextResponse.redirect(url, 308);
+  }
   return intlMiddleware(request);
 }
 

@@ -20,10 +20,7 @@ const nextConfig = {
         destination: "/files/cv/:locale/Husanbek_Suyunov_CV.pdf",
         permanent: false,
       },
-      // "sertificates" deb yozilgan manzillar
-      { source: "/sertificates/:path*", destination: "/certificates/:path*", permanent: true },
-      { source: "/:locale(ru|en)/sertificates/:path*", destination: "/:locale/certificates/:path*", permanent: true },
-      { source: "/sertifikatlar", destination: "/certificates", permanent: true },
+      // /sertificates kabi xato manzillar — src/middleware.ts da
     ];
   },
   images: {
