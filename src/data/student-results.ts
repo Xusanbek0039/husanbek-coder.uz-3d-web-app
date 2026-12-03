@@ -102,6 +102,14 @@ const AI_TALENTS_DESCRIPTION: Localized = {
   en: "Took 2nd place as part of a team at the AI Talents Jizzax 2026 hackathon with MarosimGo — a platform connecting families, video studios and wedding venues (Django DRF + Next.js), with an AI event planner and virtual try-on. Team: Husan Suyunov (captain), Mirsaid Ibrohimov, Burxon Meliyev, Doniyor Normurodov, Asadbek Maqsudov.",
 };
 
+const DONIYORBEK: StudentResultDef["student"] = {
+  name: "Doniyorbek Normurodov",
+  alternateNames: ["Doniyor Normurodov", "Doniyorbek Coder"],
+  photo: "doniyorbek-normurodov",
+  github: "https://github.com/Coder-Doniyorbek",
+  website: "https://www.doniyorbek-coder.uz/",
+};
+
 const STUDENT_RESULTS_DEF: StudentResultDef[] = [
   // Yangi natijalarni shu yerga qo'shing (namuna — fayl oxirida)
 
@@ -198,18 +206,91 @@ const STUDENT_RESULTS_DEF: StudentResultDef[] = [
     skills: ["TypeScript", "PostgreSQL", "Responsive", "i18n"],
   },
 
+  // ── Doniyorbek Normurodov: National AI Hackathon va loyihalari ──
+  // Manba: https://www.doniyorbek-coder.uz/ (sertifikat PDF, loyihalar bo'limi)
+  {
+    slug: "doniyorbek-normurodov-national-ai-hackathon-jizzakh-2026",
+    student: DONIYORBEK,
+    kind: "certificate",
+    title: {
+      uz: "National AI Hackathon: Jizzakh — ishtirok sertifikati",
+      ru: "National AI Hackathon: Jizzakh — сертификат участника",
+      en: "National AI Hackathon: Jizzakh — Certificate of Appreciation",
+    },
+    description: {
+      uz: "29-iyun – 2-iyul 2026 kunlari Jizzaxda o'tkazilgan National AI Hackathon (milliy sun'iy intellekt hakatoni)da jamoa bilan ishtirok etib, “Certificate of Appreciation” sertifikati bilan taqdirlandi. Jamoa sun'iy intellekt va zamonaviy texnologiyalar asosida innovatsion yechim ustida ishladi. Sertifikat haqiqiyligini eventflow.uz orqali tekshirish mumkin.",
+      ru: "Участвовал в составе команды в National AI Hackathon (национальном хакатоне по искусственному интеллекту), прошедшем 29 июня – 2 июля 2026 года в Джизаке, и получил сертификат “Certificate of Appreciation”. Команда работала над инновационным решением на основе ИИ и современных технологий. Подлинность сертификата можно проверить на eventflow.uz.",
+      en: "Took part with his team in the National AI Hackathon held in Jizzakh on June 29 – July 2, 2026, and received a Certificate of Appreciation. The team built an innovative solution using artificial intelligence and modern technologies. The certificate can be verified on eventflow.uz.",
+    },
+    date: "2026-06-29",
+    location: "Jizzax",
+    url: "https://eventflow.uz/certificates/verify?code=28af4043-fd13-4402-81d4-99d1259b5b8b",
+    image: { width: 1131, height: 1600 },
+    pdf: true,
+    skills: ["AI", "Hackathon", "Teamwork"],
+  },
+  {
+    slug: "doniyorbek-normurodov-astra-x",
+    student: DONIYORBEK,
+    kind: "project",
+    title: {
+      uz: "ASTRA X — ovozli AI yordamchi",
+      ru: "ASTRA X — голосовой ИИ-ассистент",
+      en: "ASTRA X — AI voice assistant",
+    },
+    description: {
+      uz: "ASTRA X — kundalik vazifalarda yordam beradigan ovozli yordamchi dastur: ovozli buyruqlarni tushunadi va ovoz bilan javob beradi (TTS). Panelida tarjimon, valyuta kurslari, ob-havo, video qidirish, vazifalar, xotira va Study/Work/Gaming/Sleep rejimlari bor; o'zbek tilida ishlaydi.",
+      ru: "ASTRA X — голосовой ассистент для повседневных задач: понимает голосовые команды и отвечает голосом (TTS). В панели — переводчик, курсы валют, погода, поиск видео, задачи, память и режимы Study/Work/Gaming/Sleep; работает на узбекском языке.",
+      en: "ASTRA X is a voice assistant for everyday tasks: it understands voice commands and answers by voice (TTS). Its dashboard includes a translator, exchange rates, weather, video search, tasks, memory and Study/Work/Gaming/Sleep modes; it works in Uzbek.",
+    },
+    date: "2026-09",
+    image: { width: 1363, height: 762 },
+    skills: ["Python", "pyttsx3", "Text-to-Speech", "AI"],
+  },
+  {
+    slug: "doniyorbek-normurodov-rassom-ai-bot",
+    student: DONIYORBEK,
+    kind: "project",
+    title: {
+      uz: "Rassom AI — matndan rasm chizadigan Telegram bot",
+      ru: "Rassom AI — Telegram-бот, рисующий картинки по тексту",
+      en: "Rassom AI — text-to-image Telegram bot",
+    },
+    description: {
+      uz: "Rassom AI — foydalanuvchi yozgan matnli tavsif asosida rasm yaratadigan Telegram bot. Sun'iy intellekt modellari yordamida ijodiy g'oyalarni tasvirga aylantiradi.",
+      ru: "Rassom AI — Telegram-бот, который создаёт изображения по текстовому описанию пользователя, превращая творческие идеи в картинки с помощью моделей ИИ.",
+      en: "Rassom AI is a Telegram bot that generates images from a user's text description, turning creative ideas into pictures with AI models.",
+    },
+    date: "2026",
+    url: "https://t.me/Rassom_Chizadigan_AI_bot",
+    image: { width: 1600, height: 1000 },
+    skills: ["Python", "aiogram", "pyTelegramBotAPI", "AI image generation"],
+  },
+  {
+    slug: "doniyorbek-normurodov-chatgpt-telegram-bot",
+    student: DONIYORBEK,
+    kind: "project",
+    title: {
+      uz: "ChatGPT 5_bot — Telegram'dagi AI yordamchi",
+      ru: "ChatGPT 5_bot — ИИ-ассистент в Telegram",
+      en: "ChatGPT 5_bot — AI assistant on Telegram",
+    },
+    description: {
+      uz: "ChatGPT modeliga asoslangan Telegram bot: tabiiy tildagi savollarni tushunadi va javob beradi — kontent yaratish, mijozlarga xizmat ko'rsatish va shaxsiy yordamchi sifatida foydalanish mumkin.",
+      ru: "Telegram-бот на основе модели ChatGPT: понимает вопросы на естественном языке и отвечает на них — подходит для создания контента, поддержки клиентов и как личный ассистент.",
+      en: "A Telegram bot built on the ChatGPT model: it understands natural-language questions and answers them — useful for content creation, customer support and as a personal assistant.",
+    },
+    date: "2026",
+    url: "https://t.me/Uz_ChatGPT_AI_bot",
+    skills: ["Python", "aiogram", "OpenAI API"],
+  },
+
   // ── "Ideaton" startaplar tanlovi, Zomin tumani, 30.04.2026 ──
   // Manba: https://gov.uz/oz/zomin/news/view/160109
   // (yakka tartibda: 1-o'rin Doniyorbek Normurodov, 2-o'rin Komiljonov Ozodbek, 3-o'rin Mirkomil Noraliyev)
   {
     slug: "doniyorbek-normurodov-ideaton-zomin-2026",
-    student: {
-      name: "Doniyorbek Normurodov",
-      alternateNames: ["Doniyor Normurodov", "Doniyorbek Coder"],
-      photo: "doniyorbek-normurodov",
-      github: "https://github.com/Coder-Doniyorbek",
-      website: "https://www.doniyorbek-coder.uz/",
-    },
+    student: DONIYORBEK,
     kind: "olympiad",
     title: IDEATON_TITLE,
     description: {
