@@ -10,6 +10,7 @@ import { KindBadge, MEDAL, StudentAvatar } from "@/components/students/student-b
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import JsonLd from "@/components/seo/json-ld";
+import Partners from "@/components/students/partners";
 import { breadcrumbJsonLd, clampText, pageMetadata, studentResultJsonLd } from "@/lib/seo";
 
 type Props = { params: { locale: string; slug: string } };
@@ -84,15 +85,15 @@ async function Page({ params: { locale, slug } }: Props) {
   const t = await getTranslations("students");
   const tn = await getTranslations("nav");
   const placeLabel = r.place ? t("placeValue", { place: r.place }) : undefined;
+  const score = (x: { student: { name: string }; kind: string; group?: { id: string } }) =>
+    Number(x.student.name === r.student.name) * 4 +
+    Number(!!r.group && x.group?.id === r.group.id) * 2 +
+    Number(x.kind === r.kind);
   const others = getStudentResults(locale)
     .filter((x) => x.slug !== r.slug)
-    // Avval shu o'quvchining boshqa natijalari, keyin shu turdagilar
-    .sort(
-      (a, b) =>
-        Number(b.student.name === r.student.name) * 2 + Number(b.kind === r.kind) -
-        (Number(a.student.name === r.student.name) * 2 + Number(a.kind === r.kind))
-    )
-    .slice(0, 3);
+    // Avval shu o'quvchining boshqa natijalari, keyin kursdoshlari, keyin shu turdagilar
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, r.group ? 6 : 3);
   const path = `/students/${r.slug}`;
 
   const jsonLd = [
@@ -296,9 +297,11 @@ async function Page({ params: { locale, slug } }: Props) {
         </section>
       )}
 
+      <Partners partners={r.partners} title={t("partners")} id="result-partners" />
+
       {others.length > 0 && (
         <section className="mt-16">
-          <h2 className="text-2xl mb-6">{t("others")}</h2>
+          <h2 className="text-2xl mb-6">{r.group ? t("classmates") : t("others")}</h2>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {others.map((o) => (
               <li key={o.slug}>

@@ -170,6 +170,7 @@ export const studentResultJsonLd = (
     repoUrl?: string;
     sourceUrl?: string;
     location?: string;
+    partners?: { name: string; url?: string }[];
     image?: string;
     photo?: string;
     skills: string[];
@@ -207,11 +208,16 @@ export const studentResultJsonLd = (
       ...(r.sourceUrl ? { url: r.sourceUrl } : {}),
     };
   } else if (r.kind === "certificate") {
+    const recognizedBy = [
+      ...(org ? [org] : []),
+      ...(r.partners ?? []).map((pt) => ({ "@type": "Organization", name: pt.name, ...(pt.url ? { url: pt.url } : {}) })),
+    ];
     person.hasCredential = {
       "@type": "EducationalOccupationalCredential",
       name: r.title,
+      credentialCategory: "certificate",
       dateCreated: r.date,
-      ...(org ? { recognizedBy: org } : {}),
+      ...(recognizedBy.length ? { recognizedBy: recognizedBy.length === 1 ? recognizedBy[0] : recognizedBy } : {}),
       ...(r.url ? { url: r.url } : {}),
     };
   } else if (r.kind === "job") {

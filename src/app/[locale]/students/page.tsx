@@ -7,6 +7,7 @@ import StudentResultsGallery, {
 } from "@/components/students/student-results-gallery";
 import { Link } from "@/i18n/navigation";
 import JsonLd from "@/components/seo/json-ld";
+import Partners from "@/components/students/partners";
 import { PERSON_ID, absoluteUrl, pageJsonLd, pageMetadata } from "@/lib/seo";
 
 type Props = { params: { locale: string } };
@@ -46,6 +47,11 @@ async function Page({ params: { locale } }: Props) {
     { value: count("job"), label: t("statJob") },
     { value: count("project"), label: t("statProject") },
   ].filter((s, i) => i === 0 || s.value > 0);
+
+  // Barcha sertifikatlardagi hamkorlar (takrorlanmasdan)
+  const partners = Array.from(
+    new Map(results.flatMap((r) => r.partners).map((pt) => [pt.name, pt])).values()
+  );
 
   const placeLabel = (p?: number) => (p ? t("placeValue", { place: p }) : undefined);
 
@@ -95,6 +101,15 @@ async function Page({ params: { locale } }: Props) {
     ],
     extra: {
       about: { "@id": PERSON_ID },
+      ...(partners.length
+        ? {
+            mentions: partners.map((pt) => ({
+              "@type": "Organization",
+              name: pt.name,
+              ...(pt.url ? { url: pt.url } : {}),
+            })),
+          }
+        : {}),
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: results.length,
@@ -146,6 +161,8 @@ async function Page({ params: { locale } }: Props) {
       <div className="mt-10">
         <StudentResultsGallery results={results} kinds={RESULT_KINDS} labels={labels} />
       </div>
+
+      <Partners partners={partners} title={t("partners")} intro={t("partnersIntro")} />
     </div>
   );
 }
