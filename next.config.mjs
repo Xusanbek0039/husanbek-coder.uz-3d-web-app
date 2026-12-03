@@ -12,6 +12,20 @@ const nextConfig = {
       "/cv/[locale]/Husanbek_Suyunov_CV.pdf": ["./src/assets/fonts/**"],
     },
   },
+  async redirects() {
+    return [
+      // Eski CV manzili (serverless funksiya) -> statik fayl
+      {
+        source: "/cv/:locale(uz|ru|en)/Husanbek_Suyunov_CV.pdf",
+        destination: "/files/cv/:locale/Husanbek_Suyunov_CV.pdf",
+        permanent: false,
+      },
+      // "sertificates" deb yozilgan manzillar
+      { source: "/sertificates/:path*", destination: "/certificates/:path*", permanent: true },
+      { source: "/:locale(ru|en)/sertificates/:path*", destination: "/:locale/certificates/:path*", permanent: true },
+      { source: "/sertifikatlar", destination: "/certificates", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "itc-academy.uz", pathname: "/media/**" },

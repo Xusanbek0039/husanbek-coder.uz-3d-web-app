@@ -18,7 +18,8 @@ export const studentsCount: number | null = null;
 export const CV_PDF_FILENAME = "Husanbek_Suyunov_CV.pdf";
 
 /**
- * CV PDF manzili. Fayl build paytida sayt ma'lumotlaridan yaratiladi:
- * src/app/cv/[locale]/Husanbek_Suyunov_CV.pdf/route.ts
+ * CV PDF manzili — statik fayl (public/files/cv/<til>/). Fayl build paytida sayt ma'lumotlaridan
+ * yaratiladi (src/app/cv/[locale]/Husanbek_Suyunov_CV.pdf/route.ts) va scripts/copy-cv.mjs
+ * uni public ga ko'chiradi. Serverless funksiyaga bog'liq emas.
  */
-export const cvPdfPath = (locale: string) => `/cv/${locale}/${CV_PDF_FILENAME}`;
+export const cvPdfPath = (locale: string) => `/files/cv/${locale}/${CV_PDF_FILENAME}`;
