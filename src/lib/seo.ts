@@ -204,7 +204,6 @@ export const studentResultJsonLd = (
       startDate: r.date,
       eventStatus: "https://schema.org/EventScheduled",
       ...(r.location ? { location: { "@type": "Place", name: r.location, address: r.location } } : {}),
-      ...(org ? { organizer: org } : {}),
       ...(r.sourceUrl ? { url: r.sourceUrl } : {}),
     };
   } else if (r.kind === "certificate") {
