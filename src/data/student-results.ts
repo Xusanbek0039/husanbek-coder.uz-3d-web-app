@@ -23,8 +23,15 @@ type StudentResultDef = {
   slug: string;
   student: {
     name: string;
-    /** true — public/students/<slug>-photo.webp mavjud (--photo bilan yaratiladi) */
-    photo?: boolean;
+    /** Boshqa yozilishlari (SEO): "Doniyor Normurodov" */
+    alternateNames?: string[];
+    /**
+     * Surat: true — public/students/<slug>-photo.webp; matn — public/students/<matn>-photo.webp
+     * (bir o'quvchining bir nechta natijasi bitta suratdan foydalanadi)
+     */
+    photo?: boolean | string;
+    github?: string;
+    website?: string;
   };
   kind: ResultKind;
   /** Natija nomi: "Viloyat informatika olimpiadasi", "Junior Python dasturchi" ... */
@@ -42,8 +49,18 @@ type StudentResultDef = {
   course?: string;
   /** Loyiha sayti / sertifikatni tekshirish / LinkedIn */
   url?: string;
+  /** Natijani tasdiqlovchi rasmiy manba (yangilik, e'lon) */
+  sourceUrl?: string;
+  /** Tadbir o'tgan joy: "Zomin tumani, Jizzax viloyati" */
+  location?: string;
+  /** Bog'liq loyiha sahifasi: src/data/projects.tsx dagi id */
+  projectId?: string;
   /** Rasm o'lchami (add-student-media.py chiqarib beradi). Yo'q bo'lsa — rasmsiz karta */
   image?: { width: number; height: number };
+  /** Rasm fayli nomi, agar slug'dan farq qilsa (bir tadbir rasmi bir nechta natijada) */
+  media?: string;
+  /** Qo'shimcha suratlar: public/students/<nom>.webp (o'lcham bilan) */
+  gallery?: { name: string; width: number; height: number }[];
   /** true — public/students/<slug>.pdf mavjud */
   pdf?: boolean;
   skills: string[];
@@ -53,7 +70,7 @@ const STUDENT_RESULTS_DEF: StudentResultDef[] = [
   // Yangi natijalarni shu yerga qo'shing (namuna — fayl oxirida)
 ];
 
-export type StudentResult = Omit<StudentResultDef, "title" | "description" | "position" | "image"> & {
+export type StudentResult = Omit<StudentResultDef, "title" | "description" | "position" | "image" | "gallery"> & {
   title: string;
   description: string;
   position?: string;
@@ -65,22 +82,33 @@ export type StudentResult = Omit<StudentResultDef, "title" | "description" | "po
   height?: number;
   photo?: string;
   pdfUrl?: string;
+  gallery: { src: string; thumb: string; width: number; height: number }[];
 };
 
-const localize = (r: StudentResultDef, locale: string): StudentResult => ({
+const localize = (r: StudentResultDef, locale: string): StudentResult => {
+  const media = r.media ?? r.slug;
+  const photo = r.student.photo === true ? r.slug : r.student.photo || undefined;
+  return {
   ...r,
   title: pick(r.title, locale),
   description: pick(r.description, locale),
   position: r.position ? pick(r.position, locale) : undefined,
   dateLabel: formatCertDate(r.date, locale),
   year: Number(r.date.slice(0, 4)),
-  image: r.image ? `/students/${r.slug}.webp` : undefined,
-  thumb: r.image ? `/students/${r.slug}-thumb.webp` : undefined,
+  image: r.image ? `/students/${media}.webp` : undefined,
+  thumb: r.image ? `/students/${media}-thumb.webp` : undefined,
   width: r.image?.width,
   height: r.image?.height,
-  photo: r.student.photo ? `/students/${r.slug}-photo.webp` : undefined,
+  photo: photo ? `/students/${photo}-photo.webp` : undefined,
   pdfUrl: r.pdf ? `/students/${r.slug}.pdf` : undefined,
-});
+  gallery: (r.gallery ?? []).map((g) => ({
+    src: `/students/${g.name}.webp`,
+    thumb: `/students/${g.name}-thumb.webp`,
+    width: g.width,
+    height: g.height,
+  })),
+  };
+};
 
 /** Eng yangisi birinchi */
 export const getStudentResults = (locale: string): StudentResult[] =>
