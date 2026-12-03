@@ -37,7 +37,7 @@ type StudentResultDef = {
   /** Natija nomi: "Viloyat informatika olimpiadasi", "Junior Python dasturchi" ... */
   title: Localized;
   description: Localized;
-  /** ISO sana; faqat oy ma'lum bo'lsa "YYYY-MM" */
+  /** ISO sana; faqat oy ma'lum bo'lsa "YYYY-MM", faqat yil — "YYYY" */
   date: string;
   /** Tanlov tashkilotchisi / ish joyi (kompaniya) / sertifikat beruvchi */
   organization?: { name: string; url?: string };

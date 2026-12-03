@@ -272,6 +272,8 @@ const DATE_LOCALES: Record<string, string> = { uz: "uz-Latn-UZ", ru: "ru-RU", en
 
 /** "2025-03-24" -> "24-mart, 2025"; "2023-02" -> "fevral, 2023" */
 export const formatCertDate = (date: string, locale: string) => {
+  // Faqat yil ma'lum: "2026"
+  if (/^\d{4}$/.test(date)) return date;
   const monthOnly = /^\d{4}-\d{2}$/.test(date);
   const d = new Date(monthOnly ? `${date}-01T00:00:00Z` : `${date}T00:00:00Z`);
   return new Intl.DateTimeFormat(DATE_LOCALES[locale] ?? "uz-Latn-UZ", {

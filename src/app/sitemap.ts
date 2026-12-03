@@ -72,7 +72,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ...results.flatMap((r) =>
           entry(`/students/${r.slug}`, "yearly", 0.6).map((e) => ({
             ...e,
-            lastModified: /^\d{4}-\d{2}$/.test(r.date) ? `${r.date}-01` : r.date,
+            // "2026" -> 2026-01-01, "2026-05" -> 2026-05-01
+            lastModified: /^\d{4}$/.test(r.date) ? `${r.date}-01-01` : /^\d{4}-\d{2}$/.test(r.date) ? `${r.date}-01` : r.date,
             ...(r.image ? { images: [`${config.site}${r.image}`] } : {}),
           }))
         ),
