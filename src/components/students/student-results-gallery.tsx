@@ -12,6 +12,7 @@ import {
   ChevronRight,
   Download,
   Expand,
+  Pin,
   X,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -45,6 +46,7 @@ export type StudentGalleryLabels = {
   /** guruh id -> "12 ta bitiruvchi" */
   graduates: Record<string, string>;
   viewCertificates: string;
+  pinned: string;
 };
 
 type GroupEntry = { type: "group"; id: string; title: string; items: StudentResult[] };
@@ -84,7 +86,9 @@ const StudentResultsGallery = ({
   const byYear = useMemo(() => {
     const years: { year: number; count: number; entries: Entry[] }[] = [];
     const seen = new Map<string, { entry: GroupEntry; year: (typeof years)[number] }>();
+    const topYear = Math.max(...visible.map((r) => r.year));
     visible.forEach((r) => {
+      const yearKey = r.pinned ? topYear : r.year;
       const known = r.group ? seen.get(r.group.id) : undefined;
       if (known) {
         known.entry.items.push(r);
@@ -92,7 +96,7 @@ const StudentResultsGallery = ({
         return;
       }
       let y = years[years.length - 1];
-      if (!y || y.year !== r.year) years.push((y = { year: r.year, count: 0, entries: [] }));
+      if (!y || y.year !== yearKey) years.push((y = { year: yearKey, count: 0, entries: [] }));
       y.count++;
       if (r.group) {
         const entry: GroupEntry = { type: "group", id: r.group.id, title: r.group.title, items: [r] };
@@ -323,6 +327,14 @@ const StudentResultsGallery = ({
                             <KindIcon className="absolute right-4 top-4 w-16 h-16 text-white/5" aria-hidden="true" />
                             <StudentAvatar r={r} size={96} />
                           </div>
+                        )}
+                        {r.pinned && (
+                          <span
+                            title={labels.pinned}
+                            className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-medium text-black shadow"
+                          >
+                            <Pin className="w-3 h-3" aria-hidden="true" /> {labels.pinned}
+                          </span>
                         )}
                         {r.place && MEDAL[r.place] && (
                           <span className="absolute top-3 left-3 text-3xl drop-shadow" aria-hidden="true">

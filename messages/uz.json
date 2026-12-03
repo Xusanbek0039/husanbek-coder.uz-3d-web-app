@@ -437,6 +437,7 @@
     "partnersIntro": "O'quvchilarim sertifikatlarida ko'rsatilgan hamkor tashkilotlar.",
     "graduates": "{count} ta bitiruvchi",
     "viewCertificates": "Sertifikatlarni ko'rish",
-    "classmates": "Kursdoshlari"
+    "classmates": "Kursdoshlari",
+    "pinned": "Qadalgan"
   }
 }

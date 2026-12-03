@@ -72,6 +72,8 @@ type StudentResultDef = {
   gallery?: { name: string; width: number; height: number }[];
   /** true — public/students/<slug>.pdf mavjud */
   pdf?: boolean;
+  /** true — ro'yxatda (va "Men haqimda"da) sanasidan qat'i nazar birinchi turadi */
+  pinned?: boolean;
   /** Sertifikatda ko'rsatilgan hamkor tashkilotlar */
   partners?: Partner[];
   /**
@@ -304,6 +306,7 @@ const STUDENT_RESULTS_DEF: StudentResultDef[] = [
   // Manba: https://www.doniyorbek-coder.uz/ (sertifikat PDF, loyihalar bo'limi)
   {
     slug: "doniyorbek-normurodov-national-ai-hackathon-jizzakh-2026",
+    pinned: true,
     student: DONIYORBEK,
     kind: "certificate",
     title: {
@@ -481,9 +484,11 @@ const localize = (r: StudentResultDef, locale: string): StudentResult => {
   };
 };
 
-/** Eng yangisi birinchi */
+/** Qadalganlar birinchi, keyin eng yangisi */
 export const getStudentResults = (locale: string): StudentResult[] =>
-  [...STUDENT_RESULTS_DEF].sort((a, b) => b.date.localeCompare(a.date)).map((r) => localize(r, locale));
+  [...STUDENT_RESULTS_DEF]
+    .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.date.localeCompare(a.date))
+    .map((r) => localize(r, locale));
 
 export const getStudentResult = (slug: string, locale: string): StudentResult | undefined => {
   const r = STUDENT_RESULTS_DEF.find((x) => x.slug === slug);

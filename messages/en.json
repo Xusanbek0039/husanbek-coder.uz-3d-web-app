@@ -437,6 +437,7 @@
     "partnersIntro": "Partner organizations named on my students' certificates.",
     "graduates": "{count, plural, one {# graduate} other {# graduates}}",
     "viewCertificates": "View certificates",
-    "classmates": "Classmates"
+    "classmates": "Classmates",
+    "pinned": "Pinned"
   }
 }

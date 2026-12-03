@@ -84,6 +84,7 @@ async function Page({ params: { locale } }: Props) {
       ])
     ),
     viewCertificates: t("viewCertificates"),
+    pinned: t("pinned"),
     places: Object.fromEntries(
       results.filter((r) => r.place).map((r) => [r.slug, placeLabel(r.place)!])
     ),
