@@ -432,6 +432,11 @@
     "gallery": "Event photos",
     "links": "Links",
     "openSite": "Open website",
-    "verify": "Verify certificate"
+    "verify": "Verify certificate",
+    "partners": "Partners",
+    "partnersIntro": "Partner organizations named on my students' certificates.",
+    "graduates": "{count, plural, one {# graduate} other {# graduates}}",
+    "viewCertificates": "View certificates",
+    "classmates": "Classmates"
   }
 }

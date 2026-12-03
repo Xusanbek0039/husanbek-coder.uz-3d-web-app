@@ -432,6 +432,11 @@
     "gallery": "Tadbirdan suratlar",
     "links": "Havolalar",
     "openSite": "Saytni ochish",
-    "verify": "Sertifikatni tekshirish"
+    "verify": "Sertifikatni tekshirish",
+    "partners": "Hamkorlar",
+    "partnersIntro": "O'quvchilarim sertifikatlarida ko'rsatilgan hamkor tashkilotlar.",
+    "graduates": "{count} ta bitiruvchi",
+    "viewCertificates": "Sertifikatlarni ko'rish",
+    "classmates": "Kursdoshlari"
   }
 }

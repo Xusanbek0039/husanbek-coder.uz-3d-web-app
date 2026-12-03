@@ -16,6 +16,13 @@ import { formatCertDate } from "@/data/certificates";
 
 export type ResultKind = "certificate" | "olympiad" | "job" | "project";
 
+export type Partner = {
+  name: Localized;
+  /** public/students/partners/<logo>.webp */
+  logo?: string;
+  url?: string;
+};
+
 export const RESULT_KINDS: ResultKind[] = ["olympiad", "certificate", "job", "project"];
 
 type StudentResultDef = {
@@ -65,6 +72,13 @@ type StudentResultDef = {
   gallery?: { name: string; width: number; height: number }[];
   /** true — public/students/<slug>.pdf mavjud */
   pdf?: boolean;
+  /** Sertifikatda ko'rsatilgan hamkor tashkilotlar */
+  partners?: Partner[];
+  /**
+   * Bir kursni birga tugatganlar: ro'yxatda bitta guruh kartasiga birlashadi
+   * (har biri baribir o'z sahifasiga ega)
+   */
+  group?: { id: string; title: Localized };
   skills: string[];
 };
 
@@ -110,8 +124,88 @@ const DONIYORBEK: StudentResultDef["student"] = {
   website: "https://www.doniyorbek-coder.uz/",
 };
 
+// ── "Kompyuter savodxonligi" kursi bitiruvchilari ──
+
+const DIGITAL_PARTNERS: Partner[] = [
+  {
+    name: {
+      uz: "O'zbekiston Respublikasi Raqamli texnologiyalar vazirligi",
+      ru: "Министерство цифровых технологий Республики Узбекистан",
+      en: "Ministry of Digital Technologies of the Republic of Uzbekistan",
+    },
+    logo: "raqamli-texnologiyalar-vazirligi",
+    url: "https://digital.uz",
+  },
+  {
+    name: {
+      uz: "Raqamli ta'limni rivojlantirish markazi",
+      ru: "Центр развития цифрового образования",
+      en: "Digital Education Development Center",
+    },
+    logo: "raqamli-talimni-rivojlantirish-markazi",
+  },
+  {
+    name: {
+      uz: "«IT Shaharcha» Yoshlar axborot texnologiyalari markazi",
+      ru: "Молодёжный центр информационных технологий «IT Shaharcha»",
+      en: "“IT Shaharcha” Youth Information Technology Center",
+    },
+    logo: "it-shaharcha",
+  },
+];
+
+const KS_GROUP = {
+  id: "kompyuter-savodxonligi-mustaqillik-2026",
+  title: {
+    uz: "“Kompyuter savodxonligi” kursi — Zomin tumani “Mustaqillik” MFY",
+    ru: "Курс «Компьютерная грамотность» — махалля «Мустакиллик», Зааминский район",
+    en: "“Computer Literacy” course — Mustaqillik neighbourhood, Zaamin District",
+  },
+};
+
+/** "Kompyuter savodxonligi" sertifikati — har bir bitiruvchi uchun bir xil tuzilma */
+const ks = (slug: string, name: string, date: string): StudentResultDef => ({
+  slug,
+  student: { name },
+  kind: "certificate",
+  title: {
+    uz: "“Kompyuter savodxonligi” kursi sertifikati",
+    ru: "Сертификат курса «Компьютерная грамотность»",
+    en: "“Computer Literacy” course certificate",
+  },
+  description: {
+    uz: `${name} Zomin tumani “Mustaqillik” mahallasida o'tkazilgan “Kompyuter savodxonligi” kursini muvaffaqiyatli tamomlab, Raqamli ta'limni rivojlantirish markazi sertifikati bilan taqdirlandi. Sertifikat O'zbekiston Respublikasi Raqamli texnologiyalar vazirligi va «IT Shaharcha» Yoshlar axborot texnologiyalari markazi hamkorligida berilgan.`,
+    ru: `${name} успешно окончил(а) курс «Компьютерная грамотность» в махалле «Мустакиллик» Зааминского района и получил(а) сертификат Центра развития цифрового образования. Сертификат выдан в партнёрстве с Министерством цифровых технологий Республики Узбекистан и молодёжным центром ИТ «IT Shaharcha».`,
+    en: `${name} successfully completed the “Computer Literacy” course in the Mustaqillik neighbourhood of Zaamin District and received a certificate from the Digital Education Development Center, issued in partnership with the Ministry of Digital Technologies of Uzbekistan and the “IT Shaharcha” Youth IT Center.`,
+  },
+  date,
+  organization: { name: "Raqamli ta'limni rivojlantirish markazi" },
+  location: "Zomin tumani, “Mustaqillik” MFY",
+  course: "Kompyuter savodxonligi",
+  image: { width: 1600, height: 1131 },
+  partners: DIGITAL_PARTNERS,
+  group: KS_GROUP,
+  skills: ["Kompyuter savodxonligi"],
+});
+
 const STUDENT_RESULTS_DEF: StudentResultDef[] = [
   // Yangi natijalarni shu yerga qo'shing (namuna — fayl oxirida)
+
+  // ── "Kompyuter savodxonligi" kursi, Zomin tumani "Mustaqillik" MFY, sentabr 2026 ──
+  // Sertifikatlar: sertificates/student_sertificates. Rasmlarda pastki QR kod yopilgan —
+  // u o'quvchining JSHSHIR raqami bor havolaga olib boradi (PDF ham shu sababli joylanmagan).
+  ks("gulhayo-akbaraliyeva-kompyuter-savodxonligi-2026", "Gulhayo Akbaraliyeva", "2026-09-17"),
+  ks("behroz-xolbayev-kompyuter-savodxonligi-2026", "Behro'z Xolbayev", "2026-09-17"),
+  ks("kumushbibi-shavkatova-kompyuter-savodxonligi-2026", "Kumushbibi Shavkatova", "2026-09-17"),
+  ks("lochinbek-abdunosirov-kompyuter-savodxonligi-2026", "Lochinbek Abdunosirov", "2026-09-17"),
+  ks("javohir-danaboyev-kompyuter-savodxonligi-2026", "Javohir Danaboyev", "2026-09-17"),
+  ks("dilnoza-eshmurzayeva-kompyuter-savodxonligi-2026", "Dilnoza Eshmurzayeva", "2026-09-21"),
+  ks("jamshid-norqulov-kompyuter-savodxonligi-2026", "Jamshid Norqulov", "2026-09-21"),
+  ks("muxiddin-abduraimov-kompyuter-savodxonligi-2026", "Muxiddin Abduraimov", "2026-09-21"),
+  ks("fotima-kochiyeva-kompyuter-savodxonligi-2026", "Fotima Ko'chiyeva", "2026-09-21"),
+  ks("ruxshona-eshqulova-kompyuter-savodxonligi-2026", "Ruxshona Eshqulova", "2026-09-21"),
+  ks("xosila-turdimurodova-kompyuter-savodxonligi-2026", "Xosila Turdimurodova", "2026-09-21"),
+  ks("ibrohim-abduvaliyev-kompyuter-savodxonligi-2026", "Ibrohim Abduvaliyev", "2026-09-21"),
 
   // ── AI Talents Jizzax 2026 — MarosimGo jamoasi, 2-o'rin ──
   // Manba: https://itc-academy.uz/blog/EgTJgmi8AGib/ (jamoa tarkibi)
@@ -334,7 +428,14 @@ const STUDENT_RESULTS_DEF: StudentResultDef[] = [
   },
 ];
 
-export type StudentResult = Omit<StudentResultDef, "title" | "description" | "position" | "image" | "gallery"> & {
+export type LocalizedPartner = { name: string; logo?: string; url?: string };
+
+export type StudentResult = Omit<
+  StudentResultDef,
+  "title" | "description" | "position" | "image" | "gallery" | "partners" | "group"
+> & {
+  partners: LocalizedPartner[];
+  group?: { id: string; title: string };
   title: string;
   description: string;
   position?: string;
@@ -365,6 +466,12 @@ const localize = (r: StudentResultDef, locale: string): StudentResult => {
   height: r.image?.height,
   photo: photo ? `/students/${photo}-photo.webp` : undefined,
   pdfUrl: r.pdf ? `/students/${r.slug}.pdf` : undefined,
+  partners: (r.partners ?? []).map((pt) => ({
+    name: pick(pt.name, locale),
+    logo: pt.logo ? `/students/partners/${pt.logo}.webp` : undefined,
+    url: pt.url,
+  })),
+  group: r.group ? { id: r.group.id, title: pick(r.group.title, locale) } : undefined,
   gallery: (r.gallery ?? []).map((g) => ({
     src: `/students/${g.name}.webp`,
     thumb: `/students/${g.name}-thumb.webp`,
