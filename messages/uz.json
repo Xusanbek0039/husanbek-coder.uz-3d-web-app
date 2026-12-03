@@ -422,6 +422,15 @@
     "others": "Boshqa natijalar",
     "allLink": "Barcha natijalar",
     "aboutTitle": "O'quvchilarim natijalari",
-    "aboutViewAll": "Barchasini ko'rish ({count})"
+    "aboutViewAll": "Barchasini ko'rish ({count})",
+    "location": "Joy",
+    "source": "Rasmiy manba",
+    "repo": "Loyiha kodi (GitHub)",
+    "studentGithub": "GitHub profili",
+    "studentWebsite": "Shaxsiy sayt",
+    "projectPage": "Loyiha sahifasi",
+    "gallery": "Tadbirdan suratlar",
+    "links": "Havolalar",
+    "openSite": "Saytni ochish"
   }
 }

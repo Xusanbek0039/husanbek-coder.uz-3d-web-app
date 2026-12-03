@@ -49,6 +49,8 @@ type StudentResultDef = {
   course?: string;
   /** Loyiha sayti / sertifikatni tekshirish / LinkedIn */
   url?: string;
+  /** Loyiha kodi (GitHub) */
+  repoUrl?: string;
   /** Natijani tasdiqlovchi rasmiy manba (yangilik, e'lon) */
   sourceUrl?: string;
   /** Tadbir o'tgan joy: "Zomin tumani, Jizzax viloyati" */
@@ -146,6 +148,54 @@ const STUDENT_RESULTS_DEF: StudentResultDef[] = [
     image: { width: 1440, height: 900 },
     media: "marosimgo-ai-talents-2026",
     skills: ["MarosimGo", "Django", "Next.js", "AI", "Hackathon"],
+  },
+
+  // ── Mirkomil Noraliyev: ITC Host serveri administratori va Milano Kafe sayti ──
+  {
+    slug: "mirkomil-noraliyev-itc-host-administrator",
+    student: { name: "Mirkomil Noraliyev", photo: "mirkomil-noraliyev", github: "https://github.com/mirkomilcoder" },
+    kind: "job",
+    title: {
+      uz: "IT Creative Academy hosting serverining administratori",
+      ru: "Администратор хостинг-сервера IT Creative Academy",
+      en: "Hosting Server Administrator at IT Creative Academy",
+    },
+    position: { uz: "Server administratori", ru: "Администратор сервера", en: "Server Administrator" },
+    description: {
+      uz: "IT Creative Academy saytlari ishlaydigan hosting kompyuterini boshqaradi. ITC Host loyihasini yaratmoqda: oddiy kompyuterni bitta buyruq bilan xavfsiz uy serveriga aylantiradigan tizim — Cockpit boshqaruv paneli, Guardian monitoring va avtomatik tuzatish, GitHub'dan ilovalarni deploy qilish, PostgreSQL/Redis, Cloudflare Tunnel va Tailscale.",
+      ru: "Администрирует хостинг-компьютер, на котором работают сайты IT Creative Academy. Разрабатывает ITC Host — систему, превращающую обычный компьютер в защищённый домашний сервер одной командой: панель Cockpit, мониторинг Guardian с автоисправлением, деплой приложений из GitHub, PostgreSQL/Redis, Cloudflare Tunnel и Tailscale.",
+      en: "Administers the hosting computer that runs IT Creative Academy's websites. Builds ITC Host — a one-command system that turns an ordinary computer into a secure home server: Cockpit control panel, Guardian monitoring with auto-repair, app deploys from GitHub, PostgreSQL/Redis, Cloudflare Tunnel and Tailscale.",
+    },
+    date: "2026-11",
+    organization: { name: "IT Creative Academy", url: "https://itc-academy.uz/" },
+    url: "https://itc-host.uz/",
+    repoUrl: "https://github.com/mirkomilcoder/itc-host",
+    projectId: "itc-host",
+    image: { width: 1200, height: 800 },
+    media: "mirkomil-noraliyev-itc-host",
+    skills: ["Ubuntu Server", "Docker", "Cockpit", "Cloudflare Tunnel", "Tailscale", "DevOps"],
+  },
+  {
+    slug: "mirkomil-noraliyev-milano-kafe",
+    student: { name: "Mirkomil Noraliyev", photo: "mirkomil-noraliyev", github: "https://github.com/mirkomilcoder" },
+    kind: "project",
+    title: {
+      uz: "Milano Kafe — restoran uchun veb-sayt",
+      ru: "Milano Kafe — сайт для ресторана",
+      en: "Milano Kafe — restaurant website",
+    },
+    description: {
+      uz: "Zomin tumanidagi Milano oilaviy restorani (trattoria) uchun sayt: onlayn menyu va qidiruv, savat va buyurtmalar, stol band qilish, \"Milano Hamyon & Keshbek\" shaxsiy kabineti, o'zbek/rus/ingliz tillari va tungi rejim.",
+      ru: "Сайт семейного ресторана Milano (траттория) в Зааминском районе: онлайн-меню и поиск, корзина и заказы, бронирование столов, личный кабинет «Milano Hamyon & Keshbek», узбекский/русский/английский языки и тёмная тема.",
+      en: "Website for Milano, a family restaurant (trattoria) in Zaamin District: online menu and search, cart and orders, table booking, a \"Milano Hamyon & Cashback\" account, Uzbek/Russian/English and dark mode.",
+    },
+    date: "2026-02",
+    organization: { name: "Milano Kafe (Zomin)", url: "https://www.milano-kafe.uz/" },
+    url: "https://www.milano-kafe.uz/",
+    repoUrl: "https://github.com/mirkomilcoder/Milano-Cafe",
+    image: { width: 1440, height: 900 },
+    media: "mirkomil-noraliyev-milano-kafe",
+    skills: ["TypeScript", "PostgreSQL", "Responsive", "i18n"],
   },
 
   // ── "Ideaton" startaplar tanlovi, Zomin tumani, 30.04.2026 ──

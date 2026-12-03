@@ -159,7 +159,7 @@ export const studentResultJsonLd = (
   r: {
     slug: string;
     kind: "certificate" | "olympiad" | "job" | "project";
-    student: { name: string };
+    student: { name: string; alternateNames?: string[]; github?: string; website?: string };
     title: string;
     description: string;
     date: string;
@@ -167,6 +167,9 @@ export const studentResultJsonLd = (
     place?: number;
     position?: string;
     url?: string;
+    repoUrl?: string;
+    sourceUrl?: string;
+    location?: string;
     image?: string;
     photo?: string;
     skills: string[];
@@ -183,12 +186,27 @@ export const studentResultJsonLd = (
     "@type": "Person",
     "@id": `${pageUrl}#student`,
     name: r.student.name,
+    ...(r.student.alternateNames?.length ? { alternateName: r.student.alternateNames } : {}),
     ...(r.photo ? { image: `${config.site}${r.photo}` } : {}),
+    // GitHub va shaxsiy sayt — Google o'quvchi profillarini bir shaxsga bog'laydi
+    ...(r.student.github || r.student.website
+      ? { sameAs: [r.student.github, r.student.website].filter(Boolean) }
+      : {}),
     knowsAbout: r.skills,
   };
 
   if (r.kind === "olympiad") {
     person.award = [r.title, placeLabel, r.organization?.name, r.date.slice(0, 4)].filter(Boolean).join(" — ");
+    // Tadbir: nomi, sanasi, joyi
+    person.performerIn = {
+      "@type": "Event",
+      name: r.title,
+      startDate: r.date,
+      eventStatus: "https://schema.org/EventScheduled",
+      ...(r.location ? { location: { "@type": "Place", name: r.location, address: r.location } } : {}),
+      ...(org ? { organizer: org } : {}),
+      ...(r.sourceUrl ? { url: r.sourceUrl } : {}),
+    };
   } else if (r.kind === "certificate") {
     person.hasCredential = {
       "@type": "EducationalOccupationalCredential",
@@ -200,7 +218,6 @@ export const studentResultJsonLd = (
   } else if (r.kind === "job") {
     if (r.position) person.jobTitle = r.position;
     if (org) person.worksFor = org;
-    if (r.url) person.sameAs = r.url;
   }
 
   const main =
@@ -212,6 +229,7 @@ export const studentResultJsonLd = (
           dateCreated: r.date,
           author: person,
           ...(r.url ? { url: r.url } : {}),
+          ...(r.repoUrl ? { sameAs: r.repoUrl } : {}),
           ...(r.image ? { image: `${config.site}${r.image}` } : {}),
           keywords: r.skills.join(", "),
         }
@@ -228,6 +246,8 @@ export const studentResultJsonLd = (
     ...(r.image ? { primaryImageOfPage: { "@type": "ImageObject", url: `${config.site}${r.image}` } } : {}),
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: main,
+    // Natijani tasdiqlovchi manba (rasmiy yangilik)
+    ...(r.sourceUrl ? { citation: r.sourceUrl } : {}),
     // Ustoz — sayt egasi
     mentions: { "@id": PERSON_ID },
   };

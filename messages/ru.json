@@ -422,6 +422,15 @@
     "others": "Другие результаты",
     "allLink": "Все результаты",
     "aboutTitle": "Результаты моих учеников",
-    "aboutViewAll": "Смотреть все ({count})"
+    "aboutViewAll": "Смотреть все ({count})",
+    "location": "Место",
+    "source": "Официальный источник",
+    "repo": "Код проекта (GitHub)",
+    "studentGithub": "Профиль GitHub",
+    "studentWebsite": "Личный сайт",
+    "projectPage": "Страница проекта",
+    "gallery": "Фото с мероприятия",
+    "links": "Ссылки",
+    "openSite": "Открыть сайт"
   }
 }

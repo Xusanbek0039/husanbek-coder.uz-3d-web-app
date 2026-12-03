@@ -422,6 +422,15 @@
     "others": "Other results",
     "allLink": "All results",
     "aboutTitle": "My students' results",
-    "aboutViewAll": "View all ({count})"
+    "aboutViewAll": "View all ({count})",
+    "location": "Location",
+    "source": "Official source",
+    "repo": "Source code (GitHub)",
+    "studentGithub": "GitHub profile",
+    "studentWebsite": "Personal website",
+    "projectPage": "Project page",
+    "gallery": "Event photos",
+    "links": "Links",
+    "openSite": "Open website"
   }
 }
