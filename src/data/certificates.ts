@@ -213,9 +213,9 @@ const CERTIFICATES_DEF: CertificateDef[] = [
   {
     slug: "udacity-android-development-completion",
     title: {
-      uz: "Android Development Track — tugatganlik sertifikati",
-      ru: "Android Development Track — сертификат об окончании",
-      en: "Android Development Track — Certificate of Completion",
+      uz: "Android Development Track (tugatganlik)",
+      ru: "Android Development Track (об окончании)",
+      en: "Android Development Track (Completion)",
     },
     kind: { uz: "Yo'nalish (track)", ru: "Трек", en: "Track" },
     description: {
@@ -235,9 +235,9 @@ const CERTIFICATES_DEF: CertificateDef[] = [
   {
     slug: "udacity-android-development-participation",
     title: {
-      uz: "Android Development Track — ishtirok sertifikati",
-      ru: "Android Development Track — сертификат участника",
-      en: "Android Development Track — Certificate of Participation",
+      uz: "Android Development Track (ishtirok)",
+      ru: "Android Development Track (участие)",
+      en: "Android Development Track (Participation)",
     },
     kind: { uz: "Yo'nalish (track)", ru: "Трек", en: "Track" },
     description: {

@@ -12,7 +12,7 @@ import {
   FaTelegram,
   FaYoutube,
 } from "react-icons/fa6";
-import { ArrowUpRight, BriefcaseBusiness, FileText, GitFork, GraduationCap, Star } from "lucide-react";
+import { ArrowUpRight, Award, BriefcaseBusiness, FileText, GitFork, GraduationCap, Star } from "lucide-react";
 import ToolsCarousel from "./tools-carousel";
 import {
   GITHUB_USER,
@@ -28,6 +28,7 @@ import { spokenLanguages } from "@/data/skills";
 import { experienceYears } from "@/data/profile";
 import { pick } from "@/data/types";
 import projects from "@/data/projects";
+import { getCertificates } from "@/data/certificates";
 import { config } from "@/data/config";
 import ContributionGraph from "@/components/profile/contribution-graph";
 import { formatDate } from "@/lib/utils";
@@ -113,6 +114,8 @@ async function Page({ params: { locale } }: Props) {
   const bold = (chunks: React.ReactNode) => <b>{chunks}</b>;
 
   const tn = await getTranslations("nav");
+  const tc = await getTranslations("certificates");
+  const certificates = getCertificates(locale);
   return (
     <div className="container mx-auto px-4 md:px-[50px] xl:px-[200px] text-zinc-300 pt-20 pb-20">
       <JsonLd
@@ -222,6 +225,47 @@ async function Page({ params: { locale } }: Props) {
               <Timeline items={education} />
             </Card>
           </div>
+
+          <Card>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-2xl flex items-center gap-3">
+                <Award className="w-6 h-6" aria-hidden="true" /> {tc("aboutTitle")}
+              </h2>
+              <Link
+                href="/certificates"
+                className="flex items-center gap-1 text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
+              >
+                {tc("aboutViewAll", { count: certificates.length })}
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {certificates.slice(0, 3).map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={`/certificates/${c.slug}`}
+                    className="group flex h-full flex-col overflow-hidden rounded-md border-[.5px] border-zinc-700 bg-zinc-800/40 hover:border-zinc-500 transition-colors"
+                  >
+                    <div className="relative aspect-[16/11] overflow-hidden bg-zinc-800">
+                      <Image
+                        src={c.thumb}
+                        alt={tc("imageAlt", { title: c.title, issuer: c.issuer.name, date: c.dateLabel })}
+                        fill
+                        sizes="(min-width: 768px) 25vw, 100vw"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <div className="p-3">
+                      <p className="text-sm text-zinc-100 leading-snug line-clamp-2">{c.title}</p>
+                      <p className="mt-1 text-xs text-zinc-400">
+                        {c.issuer.name.split(" · ")[0]} · <time dateTime={c.date}>{c.dateLabel}</time>
+                      </p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Card>
 
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
             <Card>

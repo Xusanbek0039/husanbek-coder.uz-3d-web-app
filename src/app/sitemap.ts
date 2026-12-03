@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { config } from "@/data/config";
 import projects, { projectLocales } from "@/data/projects";
+import { certificateSlugs, getCertificate } from "@/data/certificates";
 import { routing, type Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/helpers";
 
@@ -40,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entry("/resume", "monthly", 0.9),
     ...entry("/projects", "monthly", 0.9),
     ...entry("/services", "monthly", 0.9),
+    ...entry("/certificates", "monthly", 0.8),
     ...entry("/blog", "daily", 0.8),
     ...entry("/contact", "yearly", 0.6),
   ];
@@ -49,6 +51,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/projects/${p.id}`, "monthly", 0.7, projectLocales(p))
   );
 
+  // Sertifikat sahifalari: lastModified — sertifikat berilgan sana (build vaqti emas)
+  const certificatePages = certificateSlugs().flatMap((slug) => {
+    const c = getCertificate(slug, routing.defaultLocale)!;
+    const lastModified = /^\d{4}-\d{2}$/.test(c.date) ? `${c.date}-01` : c.date;
+    return entry(`/certificates/${slug}`, "yearly", 0.6).map((e) => ({
+      ...e,
+      lastModified,
+      images: [`${config.site}${c.image}`],
+    }));
+  });
+
   // Blog postlari sitemap'ga kirmaydi: ularning canonical'i itc-academy.uz dagi asl maqola
-  return [...pages, ...projectPages];
+  return [...pages, ...projectPages, ...certificatePages];
 }

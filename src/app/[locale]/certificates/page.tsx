@@ -118,10 +118,10 @@ async function Page({ params: { locale } }: Props) {
           {stats.map((s) => (
             <div
               key={s.label}
-              className="min-w-[96px] flex flex-col-reverse rounded-md border-[.5px] border-zinc-700 bg-zinc-800/50 px-4 py-3 text-center"
+              className="flex flex-col-reverse rounded-md border-[.5px] border-zinc-700 bg-zinc-800/50 px-2 sm:px-4 py-3 text-center"
             >
               <dt className="mt-1 text-xs text-zinc-400">{s.label}</dt>
-              <dd className="text-2xl md:text-3xl text-zinc-100 font-mono">{s.value}</dd>
+              <dd className="text-xl sm:text-2xl md:text-3xl text-zinc-100 font-mono whitespace-nowrap">{s.value}</dd>
             </div>
           ))}
         </dl>

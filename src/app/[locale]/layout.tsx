@@ -14,12 +14,13 @@ import Script from "next/script";
 import Preloader from "@/components/preloader";
 import { config } from "@/data/config";
 import { skills } from "@/data/skills";
+import { getCertificates } from "@/data/certificates";
 import SocketContextProvider from "@/contexts/socketio";
 import { LazyEasterEggs, LazyElasticCursor, LazyRemoteCursors } from "@/components/lazy-extras";
 import { routing, ogLocales, type Locale } from "@/i18n/routing";
 import { alternatesFor, isLocale } from "@/i18n/helpers";
 import { getCommittersRank, type CommittersRank } from "@/lib/committers";
-import { PERSON_ID, TITLE_TEMPLATE, WEBSITE_ID } from "@/lib/seo";
+import { PERSON_ID, TITLE_TEMPLATE, WEBSITE_ID, absoluteUrl } from "@/lib/seo";
 import JsonLd from "@/components/seo/json-ld";
 
 const websiteJsonLd = (description: string) => ({
@@ -85,7 +86,7 @@ const rubik = Rubik({
   weight: ["700", "800"],
 });
 
-const personJsonLd = (description: string, rank: CommittersRank) => ({
+const personJsonLd = (description: string, rank: CommittersRank, locale: string) => ({
   "@context": "https://schema.org",
   "@type": "Person",
   "@id": PERSON_ID,
@@ -118,6 +119,14 @@ const personJsonLd = (description: string, rank: CommittersRank) => ({
   knowsAbout: skills.filter((s) => s.level === "core").map((s) => s.name),
   knowsLanguage: ["uz", "ru", "en"],
   nationality: { "@type": "Country", name: "Uzbekistan" },
+  // Sertifikatlar: to'liq ma'lumot /certificates sahifalaridagi EducationalOccupationalCredential'da
+  hasCredential: getCertificates(locale).map((c) => ({
+    "@type": "EducationalOccupationalCredential",
+    "@id": `${absoluteUrl(locale, `/certificates/${c.slug}`)}#credential`,
+    name: c.title,
+    dateCreated: c.date,
+    recognizedBy: { "@type": "Organization", name: c.issuer.name },
+  })),
   award: `#${rank.rank} of ${rank.total} most active GitHub users in Uzbekistan (committers.top)`,
   subjectOf: { "@type": "WebPage", name: "committers.top — Uzbekistan", url: rank.url },
   sameAs: [
@@ -149,7 +158,7 @@ export default async function LocaleLayout({ children, params: { locale } }: Pro
         )}
       </head>
       <body>
-        <JsonLd data={[personJsonLd(t("short"), rank), websiteJsonLd(t("description"))]} />
+        <JsonLd data={[personJsonLd(t("short"), rank, locale), websiteJsonLd(t("description"))]} />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
             <Particles className="fixed inset-0 -z-10 animate-fade-in" quantity={100} />
