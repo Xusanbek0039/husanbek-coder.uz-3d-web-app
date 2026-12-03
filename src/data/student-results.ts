@@ -66,8 +66,141 @@ type StudentResultDef = {
   skills: string[];
 };
 
+// ── Bir nechta natijada takrorlanadigan matnlar ──
+
+const IDEATON_TITLE: Localized = {
+  uz: "“Ideaton” startaplar tanlovi — Zomin tumani",
+  ru: "Конкурс стартапов «Ideaton» — Зааминский район",
+  en: "“Ideaton” Startup Competition — Zaamin District",
+};
+const IDEATON_INTRO: Localized = {
+  uz: "Zomin tumanida “Payshanba — Yoshlar kuni” doirasida o'tkazilgan “Ideaton” startaplar tanlovida",
+  ru: "На конкурсе стартапов «Ideaton», проведённом в Зааминском районе в рамках акции «Четверг — день молодёжи»,",
+  en: "At the “Ideaton” startup competition held in Zaamin District as part of the “Thursday — Youth Day” initiative,",
+};
+const IDEATON_TAIL: Localized = {
+  uz: "Loyihalar dolzarbligi, amaliy ahamiyati, innovatsion yondashuvi va iqtisodiy samaradorligi bo'yicha baholandi; g'oliblarga tuman hokimi tomonidan diplom va esdalik sovg'alari topshirildi.",
+  ru: "Проекты оценивались по актуальности, практической значимости, инновационному подходу и экономической эффективности; победителям хоким района вручил дипломы и памятные подарки.",
+  en: "Projects were judged on relevance, practical value, innovation and economic efficiency; the district governor (hokim) presented the winners with diplomas and gifts.",
+};
+const IDEATON_GALLERY = [
+  { name: "ideaton-zomin-2026-2", width: 1280, height: 853 },
+  { name: "ideaton-zomin-2026-1", width: 1280, height: 853 },
+  { name: "ideaton-zomin-2026-3", width: 1280, height: 853 },
+];
+
+const AI_TALENTS_TITLE: Localized = {
+  uz: "AI Talents Jizzax 2026 hakatoni — MarosimGo jamoasi",
+  ru: "Хакатон AI Talents Jizzax 2026 — команда MarosimGo",
+  en: "AI Talents Jizzax 2026 Hackathon — MarosimGo team",
+};
+const AI_TALENTS_DESCRIPTION: Localized = {
+  uz: "AI Talents Jizzax 2026 hakatonida MarosimGo loyihasi bilan jamoa tarkibida 2-o'rinni egalladi. MarosimGo — oila, video studiya va to'yxonani bitta platformada bog'laydigan tizim (Django DRF + Next.js), sun'iy intellekt asosidagi tadbir rejalashtiruvchi va virtual kiyim sinab ko'rish modullari bilan. Jamoa: Husan Suyunov (sardor), Mirsaid Ibrohimov, Burxon Meliyev, Doniyor Normurodov, Asadbek Maqsudov.",
+  ru: "Занял 2-е место в составе команды на хакатоне AI Talents Jizzax 2026 с проектом MarosimGo — платформой, объединяющей семьи, видеостудии и банкетные залы (Django DRF + Next.js), с ИИ-планировщиком мероприятий и виртуальной примеркой. Команда: Хусан Суюнов (капитан), Мирсаид Иброхимов, Бурхон Мелиев, Дониёр Нормуродов, Асадбек Максудов.",
+  en: "Took 2nd place as part of a team at the AI Talents Jizzax 2026 hackathon with MarosimGo — a platform connecting families, video studios and wedding venues (Django DRF + Next.js), with an AI event planner and virtual try-on. Team: Husan Suyunov (captain), Mirsaid Ibrohimov, Burxon Meliyev, Doniyor Normurodov, Asadbek Maqsudov.",
+};
+
 const STUDENT_RESULTS_DEF: StudentResultDef[] = [
   // Yangi natijalarni shu yerga qo'shing (namuna — fayl oxirida)
+
+  // ── AI Talents Jizzax 2026 — MarosimGo jamoasi, 2-o'rin ──
+  // Manba: https://itc-academy.uz/blog/EgTJgmi8AGib/ (jamoa tarkibi)
+  {
+    slug: "burxon-meliyev-ai-talents-jizzax-2026",
+    student: {
+      name: "Burxon Meliyev",
+      alternateNames: ["Бурхон Мелиев"],
+      photo: "burxon-meliyev",
+      github: "https://github.com/burxonmeliyev",
+      website: "https://burxon-coder.uz",
+    },
+    kind: "olympiad",
+    title: AI_TALENTS_TITLE,
+    description: AI_TALENTS_DESCRIPTION,
+    date: "2026-11",
+    place: 2,
+    location: "Jizzax",
+    url: "https://marosimgo.uz/",
+    sourceUrl: "https://itc-academy.uz/blog/EgTJgmi8AGib/",
+    projectId: "marosimgo",
+    image: { width: 1440, height: 900 },
+    media: "marosimgo-ai-talents-2026",
+    skills: ["MarosimGo", "Django", "Next.js", "AI", "Hackathon"],
+  },
+  {
+    slug: "mirsaid-ibrohimov-ai-talents-jizzax-2026",
+    student: {
+      name: "Mirsaid Ibrohimov",
+      photo: "mirsaid-ibrohimov",
+      github: "https://github.com/MirsaidIbrohimov",
+    },
+    kind: "olympiad",
+    title: AI_TALENTS_TITLE,
+    description: AI_TALENTS_DESCRIPTION,
+    date: "2026-11",
+    place: 2,
+    location: "Jizzax",
+    url: "https://marosimgo.uz/",
+    sourceUrl: "https://itc-academy.uz/blog/EgTJgmi8AGib/",
+    projectId: "marosimgo",
+    image: { width: 1440, height: 900 },
+    media: "marosimgo-ai-talents-2026",
+    skills: ["MarosimGo", "Django", "Next.js", "AI", "Hackathon"],
+  },
+
+  // ── "Ideaton" startaplar tanlovi, Zomin tumani, 30.04.2026 ──
+  // Manba: https://gov.uz/oz/zomin/news/view/160109
+  // (yakka tartibda: 1-o'rin Doniyorbek Normurodov, 2-o'rin Komiljonov Ozodbek, 3-o'rin Mirkomil Noraliyev)
+  {
+    slug: "doniyorbek-normurodov-ideaton-zomin-2026",
+    student: {
+      name: "Doniyorbek Normurodov",
+      alternateNames: ["Doniyor Normurodov", "Doniyorbek Coder"],
+      photo: "doniyorbek-normurodov",
+      github: "https://github.com/Coder-Doniyorbek",
+      website: "https://www.doniyorbek-coder.uz/",
+    },
+    kind: "olympiad",
+    title: IDEATON_TITLE,
+    description: {
+      uz: `${IDEATON_INTRO.uz} yakka tartibda 1-o'rinni egalladi. ${IDEATON_TAIL.uz}`,
+      ru: `${IDEATON_INTRO.ru} занял 1-е место в индивидуальном зачёте. ${IDEATON_TAIL.ru}`,
+      en: `${IDEATON_INTRO.en} took 1st place in the individual category. ${IDEATON_TAIL.en}`,
+    },
+    date: "2026-04-30",
+    organization: { name: "Zomin tumani hokimligi", url: "https://gov.uz/oz/zomin" },
+    place: 1,
+    location: "Zomin tumani, Jizzax viloyati",
+    sourceUrl: "https://gov.uz/oz/zomin/news/view/160109",
+    image: { width: 1280, height: 853 },
+    media: "ideaton-zomin-2026",
+    gallery: IDEATON_GALLERY,
+    skills: ["Startup", "Python", "JavaScript", "Pitching"],
+  },
+  {
+    slug: "mirkomil-noraliyev-ideaton-zomin-2026",
+    student: {
+      name: "Mirkomil Noraliyev",
+      photo: "mirkomil-noraliyev",
+      github: "https://github.com/mirkomilcoder",
+    },
+    kind: "olympiad",
+    title: IDEATON_TITLE,
+    description: {
+      uz: `${IDEATON_INTRO.uz} yakka tartibda 3-o'rinni egalladi. ${IDEATON_TAIL.uz}`,
+      ru: `${IDEATON_INTRO.ru} занял 3-е место в индивидуальном зачёте. ${IDEATON_TAIL.ru}`,
+      en: `${IDEATON_INTRO.en} took 3rd place in the individual category. ${IDEATON_TAIL.en}`,
+    },
+    date: "2026-04-30",
+    organization: { name: "Zomin tumani hokimligi", url: "https://gov.uz/oz/zomin" },
+    place: 3,
+    location: "Zomin tumani, Jizzax viloyati",
+    sourceUrl: "https://gov.uz/oz/zomin/news/view/160109",
+    image: { width: 1280, height: 853 },
+    media: "ideaton-zomin-2026",
+    gallery: IDEATON_GALLERY,
+    skills: ["Startup", "Python", "Django", "Pitching"],
+  },
 ];
 
 export type StudentResult = Omit<StudentResultDef, "title" | "description" | "position" | "image" | "gallery"> & {
