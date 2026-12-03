@@ -29,6 +29,8 @@ import { experienceYears } from "@/data/profile";
 import { pick } from "@/data/types";
 import projects from "@/data/projects";
 import { getCertificates } from "@/data/certificates";
+import { getStudentResults } from "@/data/student-results";
+import { KindBadge, StudentAvatar } from "@/components/students/student-bits";
 import { config } from "@/data/config";
 import ContributionGraph from "@/components/profile/contribution-graph";
 import { formatDate } from "@/lib/utils";
@@ -116,6 +118,8 @@ async function Page({ params: { locale } }: Props) {
   const tn = await getTranslations("nav");
   const tc = await getTranslations("certificates");
   const certificates = getCertificates(locale);
+  const ts = await getTranslations("students");
+  const studentResults = getStudentResults(locale);
   return (
     <div className="container mx-auto px-4 md:px-[50px] xl:px-[200px] text-zinc-300 pt-20 pb-20">
       <JsonLd
@@ -266,6 +270,47 @@ async function Page({ params: { locale } }: Props) {
               ))}
             </ul>
           </Card>
+
+          {studentResults.length > 0 && (
+            <Card>
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-2xl flex items-center gap-3">
+                  <GraduationCap className="w-6 h-6" aria-hidden="true" /> {ts("aboutTitle")}
+                </h2>
+                <Link
+                  href="/students"
+                  className="flex items-center gap-1 text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
+                >
+                  {ts("aboutViewAll", { count: studentResults.length })}
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+              <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {studentResults.slice(0, 3).map((r) => (
+                  <li key={r.slug}>
+                    <Link
+                      href={`/students/${r.slug}`}
+                      className="flex h-full flex-col gap-3 rounded-md border-[.5px] border-zinc-700 bg-zinc-800/40 p-4 hover:border-zinc-500 transition-colors"
+                    >
+                      <div className="flex items-center gap-3">
+                        <StudentAvatar r={r} size={40} />
+                        <p className="min-w-0 text-sm text-zinc-100 truncate">{r.student.name}</p>
+                      </div>
+                      <KindBadge kind={r.kind} label={ts(`kinds.${r.kind}`)} className="self-start" />
+                      <p className="text-sm text-zinc-200 leading-snug line-clamp-2">
+                        {r.title}
+                        {r.place ? ` — ${ts("placeValue", { place: r.place })}` : ""}
+                      </p>
+                      <p className="mt-auto text-xs text-zinc-400">
+                        {r.organization ? `${r.organization.name} · ` : ""}
+                        <time dateTime={r.date}>{r.dateLabel}</time>
+                      </p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
 
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
             <Card>

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { config } from "@/data/config";
 import projects, { projectLocales } from "@/data/projects";
 import { certificateSlugs, getCertificate } from "@/data/certificates";
+import { getStudentResults } from "@/data/student-results";
 import { routing, type Locale } from "@/i18n/routing";
 import { localizedPath } from "@/i18n/helpers";
 
@@ -63,5 +64,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   // Blog postlari sitemap'ga kirmaydi: ularning canonical'i itc-academy.uz dagi asl maqola
-  return [...pages, ...projectPages, ...certificatePages];
+  // O'quvchilar natijalari (bo'sh bo'lsa — hech narsa)
+  const results = getStudentResults(routing.defaultLocale);
+  const studentPages = results.length
+    ? [
+        ...entry("/students", "monthly", 0.8),
+        ...results.flatMap((r) =>
+          entry(`/students/${r.slug}`, "yearly", 0.6).map((e) => ({
+            ...e,
+            lastModified: /^\d{4}-\d{2}$/.test(r.date) ? `${r.date}-01` : r.date,
+            ...(r.image ? { images: [`${config.site}${r.image}`] } : {}),
+          }))
+        ),
+      ]
+    : [];
+
+  return [...pages, ...projectPages, ...certificatePages, ...studentPages];
 }

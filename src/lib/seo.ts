@@ -150,3 +150,85 @@ export const certificateJsonLd = (
     recognizedBy: { "@type": "Organization", name: c.issuer.name, url: c.issuer.url },
   };
 };
+
+/**
+ * O'quvchi natijasi: o'quvchi — Person, natija turiga qarab
+ * olimpiada -> award, sertifikat -> hasCredential, ish -> worksFor/jobTitle, loyiha -> CreativeWork.
+ */
+export const studentResultJsonLd = (
+  r: {
+    slug: string;
+    kind: "certificate" | "olympiad" | "job" | "project";
+    student: { name: string };
+    title: string;
+    description: string;
+    date: string;
+    organization?: { name: string; url?: string };
+    place?: number;
+    position?: string;
+    url?: string;
+    image?: string;
+    photo?: string;
+    skills: string[];
+  },
+  locale: string,
+  /** "1-o'rin" kabi tayyor matn (olimpiada uchun) */
+  placeLabel?: string
+) => {
+  const pageUrl = absoluteUrl(locale, `/students/${r.slug}`);
+  const org = r.organization
+    ? { "@type": "Organization", name: r.organization.name, ...(r.organization.url ? { url: r.organization.url } : {}) }
+    : undefined;
+  const person: Record<string, unknown> = {
+    "@type": "Person",
+    "@id": `${pageUrl}#student`,
+    name: r.student.name,
+    ...(r.photo ? { image: `${config.site}${r.photo}` } : {}),
+    knowsAbout: r.skills,
+  };
+
+  if (r.kind === "olympiad") {
+    person.award = [r.title, placeLabel, r.organization?.name, r.date.slice(0, 4)].filter(Boolean).join(" — ");
+  } else if (r.kind === "certificate") {
+    person.hasCredential = {
+      "@type": "EducationalOccupationalCredential",
+      name: r.title,
+      dateCreated: r.date,
+      ...(org ? { recognizedBy: org } : {}),
+      ...(r.url ? { url: r.url } : {}),
+    };
+  } else if (r.kind === "job") {
+    if (r.position) person.jobTitle = r.position;
+    if (org) person.worksFor = org;
+    if (r.url) person.sameAs = r.url;
+  }
+
+  const main =
+    r.kind === "project"
+      ? {
+          "@type": "CreativeWork",
+          name: r.title,
+          description: r.description,
+          dateCreated: r.date,
+          author: person,
+          ...(r.url ? { url: r.url } : {}),
+          ...(r.image ? { image: `${config.site}${r.image}` } : {}),
+          keywords: r.skills.join(", "),
+        }
+      : person;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${r.student.name} — ${r.title}`,
+    description: r.description,
+    url: pageUrl,
+    inLanguage: locale,
+    datePublished: r.date,
+    ...(r.image ? { primaryImageOfPage: { "@type": "ImageObject", url: `${config.site}${r.image}` } } : {}),
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: main,
+    // Ustoz — sayt egasi
+    mentions: { "@id": PERSON_ID },
+  };
+};
