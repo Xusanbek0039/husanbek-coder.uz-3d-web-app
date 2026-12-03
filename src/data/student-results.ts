@@ -39,6 +39,8 @@ type StudentResultDef = {
     photo?: boolean | string;
     github?: string;
     website?: string;
+    /** Telegram profili: https://t.me/... */
+    telegram?: string;
   };
   kind: ResultKind;
   /** Natija nomi: "Viloyat informatika olimpiadasi", "Junior Python dasturchi" ... */
@@ -190,6 +192,33 @@ const ks = (slug: string, name: string, date: string): StudentResultDef => ({
   skills: ["Kompyuter savodxonligi"],
 });
 
+// ── IT Center Zomin tuman filiali: maktab o'quvchilariga kompyuter savodxonligi ──
+
+const itCenterJob = (slug: string, student: StudentResultDef["student"]): StudentResultDef => ({
+  slug,
+  student,
+  kind: "job",
+  title: {
+    uz: "IT Center Zomin tuman filialida o'qituvchi",
+    ru: "Преподаватель в филиале IT Center (Зааминский район)",
+    en: "Instructor at IT Center, Zaamin District branch",
+  },
+  position: {
+    uz: "Kompyuter savodxonligi o'qituvchisi",
+    ru: "Преподаватель компьютерной грамотности",
+    en: "Computer Literacy Instructor",
+  },
+  description: {
+    uz: `${student.name} IT Center Zomin tuman filialiga ishga joylashdi: maktab o'quvchilariga kompyuter savodxonligi bo'yicha qo'shimcha darslar o'tadi.`,
+    ru: `${student.name} устроился в филиал IT Center в Зааминском районе: проводит для школьников дополнительные занятия по компьютерной грамотности.`,
+    en: `${student.name} joined the IT Center branch in Zaamin District, teaching additional computer literacy classes to school students.`,
+  },
+  date: "2026",
+  organization: { name: "IT Center Zomin tuman filiali" },
+  location: "Zomin tumani, Jizzax viloyati",
+  skills: ["Kompyuter savodxonligi", "O'qitish"],
+});
+
 const STUDENT_RESULTS_DEF: StudentResultDef[] = [
   // Yangi natijalarni shu yerga qo'shing (namuna — fayl oxirida)
 
@@ -301,6 +330,14 @@ const STUDENT_RESULTS_DEF: StudentResultDef[] = [
     media: "mirkomil-noraliyev-milano-kafe",
     skills: ["TypeScript", "PostgreSQL", "Responsive", "i18n"],
   },
+
+  // ── Ishga joylashganlar: IT Center Zomin tuman filiali ──
+  itCenterJob("doniyorbek-normurodov-it-center-zomin", DONIYORBEK),
+  itCenterJob("behnur-orishev-it-center-zomin", {
+    name: "Behnur Orishev",
+    photo: "behnur-orishev",
+    telegram: "https://t.me/behnurdev",
+  }),
 
   // ── Doniyorbek Normurodov: National AI Hackathon va loyihalari ──
   // Manba: https://www.doniyorbek-coder.uz/ (sertifikat PDF, loyihalar bo'limi)

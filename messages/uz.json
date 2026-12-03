@@ -438,6 +438,7 @@
     "graduates": "{count} ta bitiruvchi",
     "viewCertificates": "Sertifikatlarni ko'rish",
     "classmates": "Kursdoshlari",
-    "pinned": "Qadalgan"
+    "pinned": "Qadalgan",
+    "studentTelegram": "Telegram profili"
   }
 }

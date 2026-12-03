@@ -159,7 +159,7 @@ export const studentResultJsonLd = (
   r: {
     slug: string;
     kind: "certificate" | "olympiad" | "job" | "project";
-    student: { name: string; alternateNames?: string[]; github?: string; website?: string };
+    student: { name: string; alternateNames?: string[]; github?: string; website?: string; telegram?: string };
     title: string;
     description: string;
     date: string;
@@ -190,8 +190,8 @@ export const studentResultJsonLd = (
     ...(r.student.alternateNames?.length ? { alternateName: r.student.alternateNames } : {}),
     ...(r.photo ? { image: `${config.site}${r.photo}` } : {}),
     // GitHub va shaxsiy sayt — Google o'quvchi profillarini bir shaxsga bog'laydi
-    ...(r.student.github || r.student.website
-      ? { sameAs: [r.student.github, r.student.website].filter(Boolean) }
+    ...(r.student.github || r.student.website || r.student.telegram
+      ? { sameAs: [r.student.github, r.student.website, r.student.telegram].filter(Boolean) }
       : {}),
     knowsAbout: r.skills,
   };

@@ -438,6 +438,7 @@
     "graduates": "{count, plural, one {# graduate} other {# graduates}}",
     "viewCertificates": "View certificates",
     "classmates": "Classmates",
-    "pinned": "Pinned"
+    "pinned": "Pinned",
+    "studentTelegram": "Telegram profile"
   }
 }

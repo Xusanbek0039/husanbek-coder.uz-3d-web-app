@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowUpRight, Download, ExternalLink, FolderGit2, Globe, Newspaper } from "lucide-react";
-import { FaGithub } from "react-icons/fa6";
+import { FaGithub, FaTelegram } from "react-icons/fa6";
 import { getStudentResult, getStudentResults, studentResultSlugs } from "@/data/student-results";
 import { KindBadge, MEDAL, StudentAvatar } from "@/components/students/student-bits";
 import { Link } from "@/i18n/navigation";
@@ -134,6 +134,7 @@ async function Page({ params: { locale, slug } }: Props) {
     r.repoUrl && { href: r.repoUrl, label: t("repo"), icon: <FolderGit2 className="w-4 h-4" aria-hidden="true" /> },
     r.student.github && { href: r.student.github, label: t("studentGithub"), icon: <FaGithub className="w-4 h-4" aria-hidden="true" /> },
     r.student.website && { href: r.student.website, label: t("studentWebsite"), icon: <Globe className="w-4 h-4" aria-hidden="true" /> },
+    r.student.telegram && { href: r.student.telegram, label: t("studentTelegram"), icon: <FaTelegram className="w-4 h-4" aria-hidden="true" /> },
   ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode }[];
 
   return (

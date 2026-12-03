@@ -438,6 +438,7 @@
     "graduates": "{count, plural, one {# выпускник} few {# выпускника} other {# выпускников}}",
     "viewCertificates": "Смотреть сертификаты",
     "classmates": "Однокурсники",
-    "pinned": "Закреплено"
+    "pinned": "Закреплено",
+    "studentTelegram": "Профиль Telegram"
   }
 }
