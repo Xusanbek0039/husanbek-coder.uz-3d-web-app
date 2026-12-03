@@ -45,7 +45,7 @@ class HusanSuyunov:
 
 | 💼 Tajriba | 📦 Repozitoriylar | 🚀 Loyihalar | 🏅 Sertifikatlar | 🏆 O'quvchilar natijalari | 📈 committers.top |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **5+ yil** | **140** | **[11](https://husanbek-coder.uz/projects)** | **[9](https://husanbek-coder.uz/certificates)** | **[24](https://husanbek-coder.uz/students)** | **[#34 / 256](https://committers.top/uzbekistan.html#Xusanbek0039)** |
+| **4+ yil** | **140** | **[11](https://husanbek-coder.uz/projects)** | **[9](https://husanbek-coder.uz/certificates)** | **[24](https://husanbek-coder.uz/students)** | **[#34 / 256](https://committers.top/uzbekistan.html#Xusanbek0039)** |
 
 <sub>committers.top — O'zbekistondagi eng faol GitHub foydalanuvchilari reytingi (2026-noyabr holati)</sub>
 

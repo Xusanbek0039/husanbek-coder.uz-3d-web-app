@@ -2,9 +2,17 @@ import { experience } from "./experience";
 
 /** Sayt egasining asosiy ko'rsatkichlari — barchasi data fayllardan hisoblanadi */
 
-/** Ish tajribasi yillari: eng birinchi ish joyidan hozirgacha (src/data/experience.ts) */
+/**
+ * Dasturlash tajribasi yillari: dasturlash yoki o'qituvchilik bilan bog'liq birinchi lavozimdan
+ * hozirgacha (src/data/experience.ts). Boshqa sohadagi ishlar (kind: [] — masalan, 2021-yilgi
+ * buxgalter yordamchisi) va o'qish yillari hisobga olinmaydi — aks holda tajriba oshib ketadi.
+ */
 export const experienceYears = (now = new Date()): number => {
-  const first = Math.min(...experience.map((e) => e.start));
+  const first = Math.min(
+    ...experience
+      .filter((e) => e.kind.includes("development") || e.kind.includes("teaching"))
+      .map((e) => e.start)
+  );
   return now.getFullYear() - first;
 };
 
