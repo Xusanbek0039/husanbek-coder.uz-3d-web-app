@@ -690,9 +690,9 @@ Cloudflare Tunnel ──► Ubuntu Server (o'quv markazi serveri)
     live: "https://marosimgo.uz/",
     github: "https://github.com/Xusanbek0039/Marosim-Go-For-AI-Tallents",
     outcome: {
-      uz: "AI Talents Jizzax 2026 tanlovida taqdim etilgan startap loyiha",
-      ru: "Стартап, представленный на AI Talents Jizzax 2026",
-      en: "Startup project presented at AI Talents Jizzax 2026",
+      uz: "AI Talents Jizzax 2026 hakatonida jamoa bilan 2-o'rin",
+      ru: "2-е место командой на хакатоне AI Talents Jizzax 2026",
+      en: "2nd place as a team at the AI Talents Jizzax 2026 hackathon",
     },
     skills: {
       frontend: [
