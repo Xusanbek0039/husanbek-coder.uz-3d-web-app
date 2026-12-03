@@ -56,3 +56,26 @@ sayt egasi (`mentions`). Sahifalar `sitemap.xml` ga avtomatik qo'shiladi.
 O'quvchining ismi, surati va hujjati faqat uning roziligi bilan joylanadi;
 18 yoshga to'lmaganlar uchun — ota-onasining roziligi bilan. Hujjatlardagi shaxsiy
 ma'lumotlarni (pasport raqami, telefon, manzil) joylashdan oldin yopib qo'ying.
+
+## Qo'shimcha maydonlar
+
+| Maydon | Nima qiladi |
+|---|---|
+| `pinned: true` | Natija ro'yxatda va "Men haqimda"da sanasidan qat'i nazar birinchi turadi ("Qadalgan" belgisi bilan) |
+| `group: { id, title }` | Bitta kursni birga tugatganlar ro'yxatda **bitta guruh kartasiga** birlashadi (har biri baribir o'z sahifasiga ega) |
+| `partners: [...]` | Sertifikatda ko'rsatilgan hamkorlar: logotip (`public/students/partners/<nom>.webp`), nom, sayt. Sahifalarda "Hamkorlar" bloki va JSON-LD (`recognizedBy`) ga qo'shiladi |
+| `media`, `gallery` | Bir nechta natija bitta rasmdan foydalansa / tadbirdan qo'shimcha suratlar |
+| `sourceUrl`, `repoUrl`, `projectId` | Rasmiy manba, loyiha kodi, saytdagi loyiha sahifasi |
+
+Ko'p bitiruvchili kurs uchun namuna — `ks()` yordamchisi (`src/data/student-results.ts`).
+
+## QR kodlar va shaxsiy ma'lumot
+
+Ba'zi sertifikatlardagi QR kod o'quvchining **JSHSHIR** raqami bor havolaga olib boradi
+(masalan, Raqamli ta'limni rivojlantirish markazining "Kompyuter savodxonligi" sertifikatlari:
+`api.crm.digital.uz/.../certificates/<JSHSHIR>/...pdf`). Bunday sertifikatlarda:
+
+- rasmda QR kodni yoping (oq to'rtburchak bilan), PDF'ni joylamang;
+- tekshirish havolasini (`url`) qo'ymang.
+
+QR kodni tekshirish: `python -c "import cv2; print(cv2.QRCodeDetector().detectAndDecode(cv2.imread('rasm.png'))[0])"`.

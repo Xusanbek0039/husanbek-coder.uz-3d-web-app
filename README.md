@@ -1,117 +1,118 @@
-# 🌐 husanbek-coder.uz – 3D Portfolio Web App
+<div align="center">
 
-Welcome to the official repository of [`husanbek-coder.uz`](https://husanbek-coder.uz) – a stunning, interactive **3D portfolio web application** built with modern full-stack technologies. This project showcases a developer's identity through dynamic visuals, theme switching, smooth animations, and real-time content integration.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:080c14,50:0d2137,100:00f7ff&height=200&section=header&text=Husan%20Suyunov&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=Python%20Developer%20%7C%20Data%20Analyst%20%7C%20NLP%20Specialist&descAlignY=58&descColor=00f7ff&animation=fadeIn" />
 
-## 🎯 Project Goals
+</div>
 
-- ✅ Build an **interactive and animated portfolio** with 3D effects.
-- ✅ Implement **dark/light mode** for accessibility and user preferences.
-- ✅ Ensure **responsive design** for all screen sizes.
-- ✅ Integrate full-stack features (backend + frontend).
-- ✅ Serve as a template for other developers or students.
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&pause=1200&color=00F7FF&center=true&vCenter=true&width=700&lines=Python+Developer+%F0%9F%90%8D;Data+Analyst+%F0%9F%93%8A;NLP+%26+AI+Enthusiast+%F0%9F%A4%96;Full-Stack+Developer+%F0%9F%8C%90" alt="Typing SVG" />
+</div>
 
----
+<br/>
 
-## 🚀 Live Demo
-
-🟢 [Live Website](https://husanbek-coder.uz)
-
----
-
-## 🧩 Key Features
-
-| Feature              | Description                                                                 |
-|----------------------|-----------------------------------------------------------------------------|
-| ⚙️ Full Stack         | Backend and frontend integration using modern tools.                        |
-| 🎨 Dark/Light Mode    | Toggle between beautiful dark and light themes with smooth transitions.     |
-| 🌀 3D Animations      | Engaging 3D effects using libraries like `three.js` or CSS/JS animations.    |
-| 📱 Responsive Design  | Optimized for mobile, tablet, and desktop screens.                          |
-| 🧑‍💻 Portfolio Ready   | Includes sections like About Me, Projects, Skills, Contact, and more.       |
-| 🌍 Multi-language Ready | Structure supports future i18n implementation (Uzbek, Russian, English).     |
-| 📩 Contact Form       | Functional contact form with validation and backend support.                |
-| 🖼️ Project Gallery    | Image or card-based layout of completed works.                             |
-| 🧠 Interactive UI     | Cursor effects, scroll animations, and navigation transitions.               |
+<div align="center">
+  <a href="https://github.com/xusanbek0039">
+    <img src="https://img.shields.io/badge/GitHub-xusanbek0039-0d1320?style=for-the-badge&logo=github&logoColor=00f7ff&labelColor=080c14&color=1e2d45" />
+  </a>
+  &nbsp;
+  <a href="https://t.me/husanbek_coder">
+    <img src="https://img.shields.io/badge/Telegram-husanbek__coder-0d1320?style=for-the-badge&logo=telegram&logoColor=00f7ff&labelColor=080c14&color=1e2d45" />
+  </a>
+  &nbsp;
+  <img src="https://komarev.com/ghpvc/?username=xusanbek0039&style=for-the-badge&color=1e2d45&labelColor=080c14&label=PROFILE+VIEWS" />
+</div>
 
 ---
 
-## 🛠️ Technologies Used
+## 👨‍💻 Men haqimda
 
-### Frontend:
-- **HTML5, CSS3, JavaScript (ES6+)**
-- **Three.js / GSAP** – For 3D and motion animations
-- **TailwindCSS** – Modern, utility-first CSS framework
-- **Framer Motion** – For smooth UI transitions (optional)
-- **Responsive Layout** – Media queries & Flex/Grid systems
+```python
+class HusanSuyunov:
+    def __init__(self):
+        self.name       = "Husan Suyunov"
+        self.role       = ["Python Developer", "Data Analyst", "NLP Specialist"]
+        self.location   = "Uzbekistan 🇺🇿"
+        self.languages  = ["Python", "JavaScript", "SQL", "HTML/CSS"]
+        self.interests  = ["AI", "NLP", "Data Science", "Backend Dev"]
+        self.quote      = "Code + Data + AI = Future 🚀"
 
-### Backend:
-- **Node.js + Express** – Backend API & server
-- **MongoDB / Mongoose** – NoSQL database for storing contact form data or project info
-- **EmailJS / Nodemailer** – For sending emails from contact form
+    def about(self):
+        print("📊 Data bilan ishlash va analiz — asosiy skillim")
+        print("🤖 NLP orqali chatbot va AI yechimlar yasayman")
+        print("🚀 Har kuni o'rganaman, real loyihalar qilaman")
 
-### Deployment:
-- **Vercel / Render / Netlify (Frontend)**
-- **Railway / Cyclic / Heroku (Backend)**
-
----
-
-## 📂 Folder Structure (example)
-
-husanbek-coder.uz-3d-web-app/
-│
-├── client/ # Frontend source
-│ ├── assets/ # Images, icons, fonts
-│ ├── components/ # Reusable UI components
-│ ├── pages/ # Home, About, Projects, Contact
-│ └── styles/ # CSS / Tailwind files
-│
-├── server/ # Backend source
-│ ├── routes/ # API routes (contact form etc.)
-│ ├── controllers/ # Business logic
-│ └── config/ # DB config and env setup
-│
-└── README.md
-
-
----
-
-## 🔧 How to Run Locally
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/xusanbek0039/husanbek-coder.uz-3d-web-app.git
-cd husanbek-coder.uz-3d-web-app
+me = HusanSuyunov()
+me.about()
 ```
+
 ---
 
-## 🔧 How to Run Locally
+## 🧠 Skills
 
-### 1. Clone the Repository
+<div align="center">
 
-```bash
-git clone https://github.com/xusanbek0039/husanbek-coder.uz-3d-web-app.git
-cd husanbek-coder.uz-3d-web-app
-```
-3. Setup the Backend
-```bash
-cd server
-npm install
-npm run dev
-```
-Make sure MongoDB is running and .env file is configured properly.
+| Core | Data & AI | Frontend | DevOps |
+|------|-----------|----------|--------|
+| 🐍 Python | 📊 Pandas | ⚛️ React | 🐧 Linux |
+| 🌐 Django | 🔢 NumPy | 🎨 HTML/CSS | 🔀 Git |
+| 🗄️ PostgreSQL | 🤖 NLP & AI | 🟨 JavaScript | 🐳 Docker |
+| 🗄️ MySQL | 📈 Data Analytics | — | — |
 
-📮 Contact
-Feel free to reach out if you'd like to collaborate or have feedback!
+</div>
 
-📧 Email: [itpark0071@gmail.com]
+---
 
-🌐 Website: https://husanbek-coder.uz
+## ⚡ Tech Stack
 
-🧑‍💻 GitHub: https://github.com/xusanbek0039
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=python,django,react,js,html,css,postgres,mysql,git,linux,docker&theme=dark&perline=11" />
+</div>
 
-📜 License
-This project is licensed under the MIT License. See the LICENSE file for more info.
+---
 
-❤️ Special Thanks
-This project is powered by passion for clean code, modern web design, and the developer community in Uzbekistan 🇺🇿.
+## 📊 GitHub Stats
 
+<div align="center">
+  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=xusanbek0039&show_icons=true&theme=tokyonight&hide_border=true&bg_color=080c14&title_color=00f7ff&icon_color=39ff7e&text_color=d4e6f1&border_radius=8" />
+  <img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=xusanbek0039&theme=tokyonight&hide_border=true&background=080c14&stroke=1e2d45&ring=00f7ff&fire=ff8c00&currStreakLabel=00f7ff&border_radius=8" />
+</div>
+
+<div align="center">
+  <img width="50%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=xusanbek0039&layout=compact&theme=tokyonight&hide_border=true&bg_color=080c14&title_color=00f7ff&text_color=d4e6f1&border_radius=8" />
+</div>
+
+---
+
+## 🏆 Trophies
+
+<div align="center">
+  <img src="https://github-trophies.vercel.app/?username=xusanbek0039&theme=tokyonight&no-frame=true&column=7&margin-w=6&margin-h=6" />
+</div>
+
+---
+
+## 📈 Activity Graph
+
+<div align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=xusanbek0039&theme=tokyo-night&hide_border=true&bg_color=080c14&color=00f7ff&line=39ff7e&point=ff8c00" />
+</div>
+
+---
+
+
+
+<div align="center">
+
+### 💬 Quote
+
+> **"Code + Data + AI = Future 🚀"**
+>
+> *— Husan Suyunov*
+
+</div>
+
+---
+
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00f7ff,50:0d2137,100:080c14&height=120&section=footer" />
+</div>
