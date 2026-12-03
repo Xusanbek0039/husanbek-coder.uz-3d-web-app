@@ -71,9 +71,9 @@ type StudentResultDef = {
 // ── Bir nechta natijada takrorlanadigan matnlar ──
 
 const IDEATON_TITLE: Localized = {
-  uz: "“Ideaton” startaplar tanlovi — Zomin tumani",
-  ru: "Конкурс стартапов «Ideaton» — Зааминский район",
-  en: "“Ideaton” Startup Competition — Zaamin District",
+  uz: "“Ideaton” startaplar tanlovi (Zomin tumani)",
+  ru: "Конкурс стартапов «Ideaton» (Зааминский район)",
+  en: "“Ideaton” Startup Competition (Zaamin District)",
 };
 const IDEATON_INTRO: Localized = {
   uz: "Zomin tumanida “Payshanba — Yoshlar kuni” doirasida o'tkazilgan “Ideaton” startaplar tanlovida",
@@ -92,9 +92,9 @@ const IDEATON_GALLERY = [
 ];
 
 const AI_TALENTS_TITLE: Localized = {
-  uz: "AI Talents Jizzax 2026 hakatoni — MarosimGo jamoasi",
-  ru: "Хакатон AI Talents Jizzax 2026 — команда MarosimGo",
-  en: "AI Talents Jizzax 2026 Hackathon — MarosimGo team",
+  uz: "AI Talents Jizzax 2026 hakatoni (MarosimGo jamoasi)",
+  ru: "Хакатон AI Talents Jizzax 2026 (команда MarosimGo)",
+  en: "AI Talents Jizzax 2026 Hackathon (MarosimGo team)",
 };
 const AI_TALENTS_DESCRIPTION: Localized = {
   uz: "AI Talents Jizzax 2026 hakatonida MarosimGo loyihasi bilan jamoa tarkibida 2-o'rinni egalladi. MarosimGo — oila, video studiya va to'yxonani bitta platformada bog'laydigan tizim (Django DRF + Next.js), sun'iy intellekt asosidagi tadbir rejalashtiruvchi va virtual kiyim sinab ko'rish modullari bilan. Jamoa: Husan Suyunov (sardor), Mirsaid Ibrohimov, Burxon Meliyev, Doniyor Normurodov, Asadbek Maqsudov.",

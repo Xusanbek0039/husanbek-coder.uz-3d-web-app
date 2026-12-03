@@ -29,7 +29,9 @@ export async function generateMetadata({ params: { locale, slug } }: Props): Pro
   const r = getStudentResult(slug, locale);
   if (!r) return {};
   const t = await getTranslations({ locale, namespace: "students" });
-  const title = t("detailTitle", { name: r.student.name, title: r.title, date: r.dateLabel });
+  // "Doniyorbek Normurodov — 1-o'rin: “Ideaton” startaplar tanlovi (Zomin tumani) (30-aprel, 2026)"
+  const placed = r.place ? `${t("placeValue", { place: r.place })}: ${r.title}` : r.title;
+  const title = t("detailTitle", { name: r.student.name, title: placed, date: r.dateLabel });
   const description = clampText(
     t("detailDescription", {
       name: r.student.name,
@@ -45,7 +47,16 @@ export async function generateMetadata({ params: { locale, slug } }: Props): Pro
   const ogImage = r.image ?? r.photo;
   return {
     ...meta,
-    keywords: [r.student.name, r.title, ...(r.organization ? [r.organization.name] : []), ...r.skills],
+    keywords: [
+      r.student.name,
+      ...(r.student.alternateNames ?? []),
+      `${r.student.name} ${r.title}`,
+      r.title,
+      ...(r.place ? [`${r.title} ${t("placeValue", { place: r.place })}`] : []),
+      ...(r.organization ? [r.organization.name] : []),
+      ...(r.location ? [r.location] : []),
+      ...r.skills,
+    ],
     openGraph: {
       ...meta.openGraph,
       type: "article",
