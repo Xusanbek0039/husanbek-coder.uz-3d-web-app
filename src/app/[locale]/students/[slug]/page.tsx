@@ -1,8 +1,10 @@
+import type React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Download, ExternalLink, FolderGit2, Globe, Newspaper } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
 import { getStudentResult, getStudentResults, studentResultSlugs } from "@/data/student-results";
 import { KindBadge, MEDAL, StudentAvatar } from "@/components/students/student-bits";
 import { Link } from "@/i18n/navigation";
@@ -73,7 +75,12 @@ async function Page({ params: { locale, slug } }: Props) {
   const placeLabel = r.place ? t("placeValue", { place: r.place }) : undefined;
   const others = getStudentResults(locale)
     .filter((x) => x.slug !== r.slug)
-    .sort((a, b) => Number(b.kind === r.kind) - Number(a.kind === r.kind))
+    // Avval shu o'quvchining boshqa natijalari, keyin shu turdagilar
+    .sort(
+      (a, b) =>
+        Number(b.student.name === r.student.name) * 2 + Number(b.kind === r.kind) -
+        (Number(a.student.name === r.student.name) * 2 + Number(a.kind === r.kind))
+    )
     .slice(0, 3);
   const path = `/students/${r.slug}`;
 
@@ -105,8 +112,17 @@ async function Page({ params: { locale, slug } }: Props) {
           },
         ]
       : []),
+    ...(r.location ? [{ label: t("location"), value: r.location }] : []),
     ...(r.course ? [{ label: t("course"), value: r.course }] : []),
   ];
+
+  // Qo'shimcha havolalar: rasmiy manba, kod, o'quvchi profillari, bog'liq loyiha
+  const links = [
+    r.sourceUrl && { href: r.sourceUrl, label: t("source"), icon: <Newspaper className="w-4 h-4" aria-hidden="true" /> },
+    r.repoUrl && { href: r.repoUrl, label: t("repo"), icon: <FolderGit2 className="w-4 h-4" aria-hidden="true" /> },
+    r.student.github && { href: r.student.github, label: t("studentGithub"), icon: <FaGithub className="w-4 h-4" aria-hidden="true" /> },
+    r.student.website && { href: r.student.website, label: t("studentWebsite"), icon: <Globe className="w-4 h-4" aria-hidden="true" /> },
+  ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode }[];
 
   return (
     <div className="container mx-auto px-4 md:px-[50px] xl:px-[150px] text-zinc-300 pt-[100px] pb-20">
@@ -194,8 +210,34 @@ async function Page({ params: { locale, slug } }: Props) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 h-11 rounded-md bg-zinc-200 text-black text-sm hover:bg-white transition-colors"
               >
-                {t("open")} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                {r.kind === "project" || r.kind === "job" ? t("openSite") : t("open")}{" "}
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
+            )}
+            {r.projectId && (
+              <Link
+                href={`/projects/${r.projectId}`}
+                className="inline-flex items-center justify-center gap-2 h-11 rounded-md border-[.5px] border-zinc-600 text-sm hover:border-zinc-400 transition-colors"
+              >
+                <ExternalLink className="w-4 h-4" aria-hidden="true" /> {t("projectPage")}
+              </Link>
+            )}
+            {links.length > 0 && (
+              <ul aria-label={t("links")} className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {links.map((l) => (
+                  <li key={l.href}>
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 h-11 px-3 rounded-md border-[.5px] border-zinc-700 bg-zinc-900/40 text-sm text-zinc-300 hover:border-zinc-500 hover:text-zinc-100 transition-colors"
+                    >
+                      {l.icon}
+                      <span className="truncate">{l.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             )}
             {r.pdfUrl && (
               <a
@@ -215,6 +257,33 @@ async function Page({ params: { locale, slug } }: Props) {
           </div>
         </div>
       </article>
+
+      {r.gallery.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-2xl mb-6">{t("gallery")}</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {r.gallery.map((g, i) => (
+              <li key={g.src}>
+                <a
+                  href={g.src}
+                  target="_blank"
+                  rel="noopener"
+                  className="group block overflow-hidden rounded-lg border-[.5px] border-zinc-700 bg-zinc-800 cursor-zoom-in"
+                >
+                  <Image
+                    src={g.thumb}
+                    alt={`${r.title} — ${t("gallery").toLowerCase()} ${i + 1}`}
+                    width={g.width}
+                    height={g.height}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {others.length > 0 && (
         <section className="mt-16">
