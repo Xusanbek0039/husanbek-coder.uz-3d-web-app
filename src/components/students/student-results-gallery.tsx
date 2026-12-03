@@ -32,6 +32,7 @@ export type StudentGalleryLabels = {
   view: string;
   details: string;
   open: string;
+  verify: string;
   downloadPdf: string;
   prev: string;
   next: string;
@@ -250,7 +251,7 @@ const StudentResultsGallery = ({
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
                               >
-                                {labels.open} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                                {r.kind === "certificate" ? labels.verify : labels.open} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                               </a>
                             )}
                           </div>
@@ -359,7 +360,7 @@ const StudentResultsGallery = ({
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 h-10 rounded-md bg-zinc-100 text-black text-sm hover:bg-white transition-colors"
                       >
-                        {labels.open} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                        {active.kind === "certificate" ? labels.verify : labels.open} <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                       </a>
                     )}
                     <div className={cn("grid gap-2", active.pdfUrl ? "grid-cols-2" : "grid-cols-1")}>

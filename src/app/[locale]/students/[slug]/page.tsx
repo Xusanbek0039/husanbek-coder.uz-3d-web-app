@@ -221,7 +221,7 @@ async function Page({ params: { locale, slug } }: Props) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 h-11 rounded-md bg-zinc-200 text-black text-sm hover:bg-white transition-colors"
               >
-                {r.kind === "project" || r.kind === "job" ? t("openSite") : t("open")}{" "}
+                {r.kind === "certificate" ? t("verify") : r.kind === "project" || r.kind === "job" ? t("openSite") : t("open")}{" "}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             )}

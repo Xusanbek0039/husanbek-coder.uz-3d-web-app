@@ -62,6 +62,7 @@ async function Page({ params: { locale } }: Props) {
     view: t("view"),
     details: t("details"),
     open: t("open"),
+    verify: t("verify"),
     downloadPdf: t("downloadPdf"),
     prev: t("prev"),
     next: t("next"),
