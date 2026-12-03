@@ -208,10 +208,15 @@ export const studentResultJsonLd = (
       ...(r.sourceUrl ? { url: r.sourceUrl } : {}),
     };
   } else if (r.kind === "certificate") {
-    const recognizedBy = [
-      ...(org ? [org] : []),
-      ...(r.partners ?? []).map((pt) => ({ "@type": "Organization", name: pt.name, ...(pt.url ? { url: pt.url } : {}) })),
-    ];
+    // Beruvchi + sertifikatdagi hamkorlar (bir xil nom takrorlanmaydi)
+    const recognizedBy = Array.from(
+      new Map(
+        [
+          ...(org ? [org] : []),
+          ...(r.partners ?? []).map((pt) => ({ "@type": "Organization", name: pt.name, ...(pt.url ? { url: pt.url } : {}) })),
+        ].map((o) => [o.name, o])
+      ).values()
+    );
     person.hasCredential = {
       "@type": "EducationalOccupationalCredential",
       name: r.title,
