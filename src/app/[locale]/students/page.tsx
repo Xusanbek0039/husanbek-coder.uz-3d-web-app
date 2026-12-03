@@ -71,6 +71,13 @@ async function Page({ params: { locale } }: Props) {
     alts: Object.fromEntries(
       results.map((r) => [r.slug, t("imageAlt", { name: r.student.name, title: r.title, date: r.dateLabel })])
     ),
+    graduates: Object.fromEntries(
+      Array.from(new Set(results.flatMap((r) => (r.group ? [r.group.id] : [])))).map((id) => [
+        id,
+        t("graduates", { count: results.filter((r) => r.group?.id === id).length }),
+      ])
+    ),
+    viewCertificates: t("viewCertificates"),
     places: Object.fromEntries(
       results.filter((r) => r.place).map((r) => [r.slug, placeLabel(r.place)!])
     ),

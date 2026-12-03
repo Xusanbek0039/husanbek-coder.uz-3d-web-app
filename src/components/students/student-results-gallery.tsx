@@ -42,7 +42,13 @@ export type StudentGalleryLabels = {
   alts: Record<string, string>;
   /** slug -> "1-o'rin" (faqat olimpiada) */
   places: Record<string, string>;
+  /** guruh id -> "12 ta bitiruvchi" */
+  graduates: Record<string, string>;
+  viewCertificates: string;
 };
+
+type GroupEntry = { type: "group"; id: string; title: string; items: StudentResult[] };
+type Entry = { type: "single"; r: StudentResult } | GroupEntry;
 
 const StudentResultsGallery = ({
   results,
@@ -55,24 +61,48 @@ const StudentResultsGallery = ({
 }) => {
   const [filter, setFilter] = useState<ResultKind | "all">("all");
   const [openSlug, setOpenSlug] = useState<string | null>(null);
+  /** Lightbox ketma-ketligi: guruh kartasidan ochilsa — faqat shu guruh sertifikatlari */
+  const [sequence, setSequence] = useState<string[] | null>(null);
 
   const visible = useMemo(
     () => (filter === "all" ? results : results.filter((r) => r.kind === filter)),
     [results, filter]
   );
   // Lightbox faqat rasmi bor natijalar orasida aylanadi
-  const withImage = useMemo(() => visible.filter((r) => r.image), [visible]);
+  const withImage = useMemo(() => {
+    const list = visible.filter((r) => r.image);
+    return sequence ? list.filter((r) => sequence.includes(r.slug)) : list;
+  }, [visible, sequence]);
+  const open = (slug: string, seq: string[] | null = null) => {
+    setSequence(seq);
+    setOpenSlug(slug);
+  };
   const openIndex = openSlug ? withImage.findIndex((r) => r.slug === openSlug) : -1;
   const active = openIndex >= 0 ? withImage[openIndex] : null;
 
+  // Yillar bo'yicha; bir guruhdagi natijalar (masalan, bitta kurs bitiruvchilari) bitta kartaga
   const byYear = useMemo(() => {
-    const groups: { year: number; items: StudentResult[] }[] = [];
+    const years: { year: number; count: number; entries: Entry[] }[] = [];
+    const seen = new Map<string, { entry: GroupEntry; year: (typeof years)[number] }>();
     visible.forEach((r) => {
-      const last = groups[groups.length - 1];
-      if (last && last.year === r.year) last.items.push(r);
-      else groups.push({ year: r.year, items: [r] });
+      const known = r.group ? seen.get(r.group.id) : undefined;
+      if (known) {
+        known.entry.items.push(r);
+        known.year.count++;
+        return;
+      }
+      let y = years[years.length - 1];
+      if (!y || y.year !== r.year) years.push((y = { year: r.year, count: 0, entries: [] }));
+      y.count++;
+      if (r.group) {
+        const entry: GroupEntry = { type: "group", id: r.group.id, title: r.group.title, items: [r] };
+        seen.set(r.group.id, { entry, year: y });
+        y.entries.push(entry);
+      } else y.entries.push({ type: "single", r });
     });
-    return groups;
+    // Guruh ichida — alifbo tartibida
+    seen.forEach(({ entry }) => entry.items.sort((a, b) => a.student.name.localeCompare(b.student.name)));
+    return years;
   }, [visible]);
 
   const counts = useMemo(() => {
@@ -146,12 +176,107 @@ const StudentResultsGallery = ({
                 {group.year}
               </h2>
               <span className="h-px flex-1 bg-gradient-to-r from-zinc-600 to-transparent" aria-hidden="true" />
-              <span className="font-mono text-xs text-zinc-500">{group.items.length}</span>
+              <span className="font-mono text-xs text-zinc-500">{group.count}</span>
             </div>
 
             <motion.ul layout className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               <AnimatePresence mode="popLayout">
-                {group.items.map((r) => {
+                {group.entries.map((entry) => {
+                  if (entry.type === "group") {
+                    const first = entry.items[0];
+                    const slugs = entry.items.map((x) => x.slug);
+                    const dates = Array.from(new Set(entry.items.map((x) => x.dateLabel)));
+                    return (
+                      <motion.li
+                        key={entry.id}
+                        id={entry.id}
+                        layout
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.96 }}
+                        transition={{ duration: 0.25 }}
+                        className="scroll-mt-24 md:col-span-2 xl:col-span-3"
+                      >
+                        <article
+                          className="group grid h-full grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] overflow-hidden rounded-xl border-[.5px] border-zinc-700 bg-zinc-900/40 transition-colors hover:border-zinc-500"
+                          style={{ backdropFilter: "blur(2px)" }}
+                        >
+                          {first.thumb && (
+                            <button
+                              type="button"
+                              onClick={() => open(first.slug, slugs)}
+                              className="relative block overflow-hidden bg-zinc-800 aspect-[16/11] cursor-zoom-in"
+                              aria-label={`${labels.viewCertificates}: ${entry.title}`}
+                            >
+                              {/* Ustma-ust turgan sertifikatlar effekti */}
+                              <span className="absolute inset-6 translate-x-3 -translate-y-2 rotate-3 rounded-md bg-white/60 shadow" aria-hidden="true" />
+                              <span className="absolute inset-6 translate-x-1.5 -translate-y-1 rotate-[1.5deg] rounded-md bg-white/80 shadow" aria-hidden="true" />
+                              <span className="absolute inset-6">
+                                <Image
+                                  src={first.thumb}
+                                  alt={labels.alts[first.slug] ?? first.title}
+                                  fill
+                                  sizes="(min-width: 1024px) 40vw, 100vw"
+                                  className="object-contain rounded-md shadow-lg transition-transform duration-500 group-hover:scale-[1.02]"
+                                />
+                              </span>
+                              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 text-xs text-white">
+                                <Expand className="w-3.5 h-3.5" aria-hidden="true" /> {entry.items.length}
+                              </span>
+                            </button>
+                          )}
+                          <div className="flex flex-col p-5 md:p-6">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <KindBadge kind={first.kind} label={labels.kinds[first.kind]} />
+                              <span className="text-xs text-zinc-400">{labels.graduates[entry.id]}</span>
+                            </div>
+                            <h3 className="mt-3 text-xl leading-snug text-zinc-100">{entry.title}</h3>
+                            {first.organization && (
+                              <p className="mt-2 text-sm text-zinc-300">{first.organization.name}</p>
+                            )}
+                            <p className="mt-2 flex items-center gap-1.5 text-sm text-zinc-400">
+                              <CalendarDays className="w-4 h-4 shrink-0" aria-hidden="true" />
+                              {dates.join(" · ")}
+                            </p>
+                            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={labels.student}>
+                              {entry.items.map((x) => (
+                                <li key={x.slug}>
+                                  <Link
+                                    href={`/students/${x.slug}`}
+                                    className="inline-flex items-center gap-1.5 rounded-full border-[.5px] border-zinc-700 bg-zinc-800/60 py-0.5 pl-0.5 pr-2.5 text-xs text-zinc-300 hover:border-zinc-500 hover:text-zinc-100 transition-colors"
+                                  >
+                                    <StudentAvatar r={x} size={22} />
+                                    {x.student.name}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                            {first.partners.length > 0 && (
+                              <ul className="mt-5 flex flex-wrap items-center gap-2" aria-label="Partners">
+                                {first.partners.map((pt) =>
+                                  pt.logo ? (
+                                    <li key={pt.name} className="rounded-md bg-white px-2 py-1">
+                                      <Image src={pt.logo} alt={pt.name} title={pt.name} width={120} height={36} className="h-7 w-auto object-contain" />
+                                    </li>
+                                  ) : null
+                                )}
+                              </ul>
+                            )}
+                            <div className="mt-auto pt-5">
+                              <button
+                                type="button"
+                                onClick={() => open(first.slug, slugs)}
+                                className="inline-flex items-center gap-2 h-10 px-4 rounded-md bg-zinc-100 text-black text-sm hover:bg-white transition-colors"
+                              >
+                                <Expand className="w-4 h-4" aria-hidden="true" /> {labels.viewCertificates}
+                              </button>
+                            </div>
+                          </div>
+                        </article>
+                      </motion.li>
+                    );
+                  }
+                  const r = entry.r;
                   const { icon: KindIcon, glow } = KIND_STYLE[r.kind];
                   return (
                     <motion.li
@@ -171,7 +296,7 @@ const StudentResultsGallery = ({
                         {r.thumb ? (
                           <button
                             type="button"
-                            onClick={() => setOpenSlug(r.slug)}
+                            onClick={() => open(r.slug)}
                             className="relative block overflow-hidden bg-zinc-800 aspect-[16/11] cursor-zoom-in"
                             aria-label={`${labels.view}: ${r.student.name} — ${r.title}`}
                           >
