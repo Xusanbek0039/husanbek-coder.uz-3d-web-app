@@ -330,6 +330,24 @@ const STUDENT_RESULTS_DEF: StudentResultDef[] = [
     media: "mirkomil-noraliyev-milano-kafe",
     skills: ["TypeScript", "PostgreSQL", "Responsive", "i18n"],
   },
+  {
+    slug: "mirkomil-noraliyev-movzen-bot",
+    student: { name: "Mirkomil Noraliyev", photo: "mirkomil-noraliyev", github: "https://github.com/mirkomilcoder" },
+    kind: "project",
+    title: {
+      uz: "MOVZEN BOT — Reels va TikTok'dagi kinoni topadigan Telegram bot",
+      ru: "MOVZEN BOT — Telegram-бот, находящий фильм из Reels и TikTok",
+      en: "MOVZEN BOT — Telegram bot that finds movies from Reels and TikTok",
+    },
+    description: {
+      uz: "MOVZEN BOT Instagram Reels yoki TikTok'dagi parchadan kinoning nomini topib beradi: foydalanuvchi video, havola, kino nomi yoki kodini yuboradi — sun'iy intellekt qolganini qiladi.",
+      ru: "MOVZEN BOT находит фильм по фрагменту из Instagram Reels или TikTok: пользователь отправляет видео, ссылку, название или код фильма — остальное делает искусственный интеллект.",
+      en: "MOVZEN BOT identifies the movie behind an Instagram Reels or TikTok clip: the user sends a video, link, title or movie code and AI does the rest.",
+    },
+    date: "2026-12",
+    url: "https://t.me/movzenbot",
+    skills: ["Telegram Bot", "AI", "Python"],
+  },
 
   // ── Ishga joylashganlar: IT Center Zomin tuman filiali ──
   itCenterJob("doniyorbek-normurodov-it-center-zomin", DONIYORBEK),
