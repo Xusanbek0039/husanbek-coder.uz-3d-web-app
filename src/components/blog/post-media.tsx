@@ -1,4 +1,5 @@
 import PostGallery, { type GalleryLabels } from "./post-gallery";
+import { itcMediaProxy } from "@/lib/itc-media";
 
 /**
  * Post rasmlari (1–5 ta) va videosi. Rasmlar shu sayt ichida kattalashtiriladi
@@ -20,11 +21,11 @@ const PostMedia = ({
 
     {video && (
       <video
-        src={video}
+        src={itcMediaProxy(video)}
         controls
         preload="metadata"
         playsInline
-        poster={images[0]}
+        poster={itcMediaProxy(images[0])}
         className="mt-6 block w-full max-h-[70vh] rounded-md border-[.5px] border-zinc-700 bg-black"
       />
     )}

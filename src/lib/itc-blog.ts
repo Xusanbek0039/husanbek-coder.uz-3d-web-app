@@ -1,6 +1,7 @@
 import "server-only";
 import sanitizeHtml from "sanitize-html";
 import { decodeEntities } from "./html";
+import { itcMediaProxy } from "./itc-media";
 
 export type BlogPost = {
   id: string;
@@ -160,7 +161,8 @@ export const sanitizePostHtml = (html: string) =>
       },
       img: (tagName, attribs) => ({
         tagName,
-        attribs: { ...attribs, src: absolute(attribs.src) ?? "", loading: "lazy" },
+        // itc-academy.uz rasmlari boshqa saytda bloklanadi — shu sayt orqali
+        attribs: { ...attribs, src: itcMediaProxy(absolute(attribs.src)) ?? "", loading: "lazy" },
       }),
     },
     allowedSchemesAppliedToAttributes: ["href", "src"],

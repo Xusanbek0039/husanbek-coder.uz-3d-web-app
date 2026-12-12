@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { itcMediaProxy } from "@/lib/itc-media";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import JsonLd from "@/components/seo/json-ld";
@@ -328,7 +329,7 @@ async function ArticlesTab({ page: requested }: { page: number }) {
                       ) : (
                         post.video && (
                           <video
-                            src={`${post.video}#t=0.1`}
+                            src={itcMediaProxy(`${post.video}#t=0.1`)}
                             muted
                             playsInline
                             preload="metadata"
