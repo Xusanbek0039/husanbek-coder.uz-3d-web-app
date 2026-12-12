@@ -208,7 +208,7 @@ async function indexFromSitemap(): Promise<BlogPost[]> {
   if (!res.ok) throw new Error(`sitemap ${res.status}`);
   const xml = await res.text();
 
-  return Array.from(xml.matchAll(/<url>([\s\S]*?)<\/url>/g))
+  const posts = Array.from(xml.matchAll(/<url>([\s\S]*?)<\/url>/g))
     .map((m) => m[1])
     .map((block) => {
       const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? "";
@@ -235,8 +235,28 @@ async function indexFromSitemap(): Promise<BlogPost[]> {
       author: null,
       likes: null,
       comments: null,
-    }))
-    .filter((p) => p.title);
+    }));
+
+  // Rasmsiz postlar (masalan, faqat videoli) sitemap'da <image:title>siz keladi —
+  // sarlavhani post sahifasidan olamiz, aks holda ular ro'yxatdan tushib qoladi
+  await Promise.all(
+    posts
+      .filter((p) => !p.title)
+      .map(async (post) => {
+        const meta = await fetchPostMeta(post.id).catch(() => null);
+        if (!meta) return;
+        Object.assign(post, {
+          title: meta.title,
+          excerpt: meta.excerpt,
+          image: meta.image,
+          images: meta.images,
+          video: meta.video,
+          publishedAt: meta.publishedAt ?? post.publishedAt,
+        });
+      })
+  );
+
+  return posts.filter((p) => p.title);
 }
 
 async function getIndex(): Promise<{ posts: BlogPost[]; source: "api" | "sitemap" }> {

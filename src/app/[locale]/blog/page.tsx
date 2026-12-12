@@ -316,14 +316,27 @@ async function ArticlesTab({ page: requested }: { page: number }) {
                 >
                   <Link href={`/blog/${post.id}`} className="flex flex-col h-full">
                     <div className="relative h-[200px] bg-zinc-900 overflow-hidden">
-                      {post.image && (
+                      {/* images — faqat itc-academy.uz/media/ dagilar (post.image sayt logosi bo'lishi mumkin) */}
+                      {post.images[0] ? (
                         <Image
-                          src={post.image}
+                          src={post.images[0]}
                           alt={post.title}
                           fill
                           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                           className="object-cover group-hover:scale-[1.05] transition-transform duration-500"
                         />
+                      ) : (
+                        post.video && (
+                          <video
+                            src={`${post.video}#t=0.1`}
+                            muted
+                            playsInline
+                            preload="metadata"
+                            aria-hidden
+                            tabIndex={-1}
+                            className="absolute inset-0 h-full w-full object-cover group-hover:scale-[1.05] transition-transform duration-500"
+                          />
+                        )
                       )}
                       {post.category && (
                         <span className="absolute top-3 left-3 text-xs bg-white text-black rounded-lg px-2 py-0.5">
