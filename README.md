@@ -153,6 +153,7 @@ class HusanSuyunov:
 | Davr | Yo'nalish | Muassasa |
 |---|---|---|
 | 2022 — 2026 | Tarmoqlarda biznesni boshqarish | Toshkent Xalqaro Kimyo Universiteti |
+| 2024 — 2025 | Natural Language Processing (NLP): matnni qayta ishlash, matn tasnifi, sentiment tahlil, Python NLP kutubxonalari | MohirDev platformasi |
 | 2021 — 2022 | HTML + CSS, JavaScript, TypeScript, React | PDP Academy |
 | 2019 — 2021 | Python algoritmlar, Telegram botlar, web freymvorklar | MohirDev platformasi |
 

@@ -30,6 +30,7 @@ export const skills: SkillItem[] = [
   { name: "MongoDB", level: "familiar" },
   { name: "Telegram Bot API", level: "familiar" },
   { name: "OpenAI API", level: "familiar" },
+  { name: "NLP", level: "familiar" },
   { name: "GitHub Actions", level: "familiar" },
   { name: "Nginx", level: "familiar" },
   { name: "Vite", level: "familiar" },

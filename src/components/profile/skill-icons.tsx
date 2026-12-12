@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { LuBot, LuBraces, LuWorkflow } from "react-icons/lu";
+import { LuBot, LuBraces, LuLanguages, LuWorkflow } from "react-icons/lu";
 import {
   SiDjango,
   SiDocker,
@@ -39,6 +39,7 @@ export const SKILL_ICONS: Record<string, IconType> = {
   MongoDB: SiMongodb,
   "Telegram Bot API": SiTelegram,
   "OpenAI API": SiOpenai,
+  NLP: LuLanguages,
   "GitHub Actions": SiGithubactions,
   Nginx: SiNginx,
   Vite: SiVite,

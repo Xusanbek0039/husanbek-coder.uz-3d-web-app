@@ -99,6 +99,17 @@ export const education: EducationItem[] = [
     end: 2026,
   },
   {
+    id: "d4",
+    institution: { uz: "MohirDev platformasi", ru: "Платформа MohirDev", en: "MohirDev platform" },
+    field: {
+      uz: "Natural Language Processing (NLP): matnni qayta ishlash, matn tasnifi, sentiment tahlil, Python NLP kutubxonalari",
+      ru: "Natural Language Processing (NLP): обработка текста, классификация текстов, анализ тональности, NLP-библиотеки Python",
+      en: "Natural Language Processing (NLP): text processing, text classification, sentiment analysis, Python NLP libraries",
+    },
+    start: 2024,
+    end: 2025,
+  },
+  {
     id: "d2",
     institution: { uz: "PDP Academy", ru: "PDP Academy", en: "PDP Academy" },
     field: { uz: "HTML + CSS, JavaScript, TypeScript, React", ru: "HTML + CSS, JavaScript, TypeScript, React", en: "HTML + CSS, JavaScript, TypeScript, React" },
